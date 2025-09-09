@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-MATCHING | Ratings & Reviews</title>
+    <meta name="description" content="Community ratings and reviews for employers and workers">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #f8961e;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --gray: #adb5bd;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,80 0,100"/></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation - Enhanced with visible scrollbar */
+        .profile-nav {
+            display: flex;
+            background: var(--dark);
+            overflow-x: auto;
+            /* Enable scrollbar for better UX */
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--dark);
+            padding-bottom: 4px;
+        }
+
+        /* Webkit browsers (Chrome, Safari, Edge) */
+        .profile-nav::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .profile-nav::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .profile-nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 20px;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+
+        .profile-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nav a.active {
+            background: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        .profile-nav a .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 140px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .page-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Rating Stats */
+        .rating-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .stat-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .star-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 1.5rem;
+        }
+
+        .star {
+            color: #fbbf24;
+        }
+
+        .star.empty {
+            color: #e5e7eb;
+        }
+
+        /* Action Section */
+        .action-section {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .action-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .action-description {
+            color: var(--gray);
+            margin-bottom: 24px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clear-filters-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: all 0.3s ease;
+        }
+
+        .clear-filters-btn:hover {
+            color: var(--secondary);
+        }
+
+        .filters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .filter-select,
+        .filter-input {
+            padding: 10px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus,
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        /* Rating Cards */
+        .ratings-container {
+            display: grid;
+            gap: 24px;
+        }
+
+        .rating-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .rating-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .rating-header {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .rating-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .rater-info {
+            flex: 1;
+        }
+
+        .rater-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .rater-role {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .rating-score {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .rating-date {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .rating-subject {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .rating-body {
+            padding: 24px;
+        }
+
+        .rating-comment {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .rating-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .rating-tag {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .rating-tag.positive {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+
+        .rating-tag.negative {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+
+        /* Rating Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 24px;
+            border-radius: 16px 16px 0 0;
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        .star-input {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .star-input .star {
+            font-size: 2rem;
+            color: #e5e7eb;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .star-input .star:hover,
+        .star-input .star.active {
+            color: #fbbf24;
+            transform: scale(1.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .btn-cancel {
+            background: #f3f4f6;
+            color: var(--dark);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: var(--secondary);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Empty State */
+        .no-ratings {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--gray);
+        }
+
+        .no-ratings i {
+            font-size: 4rem;
+            margin-bottom: 24px;
+            opacity: 0.5;
+        }
+
+        .no-ratings h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .no-ratings p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 20px;
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.warning {
+            background: var(--warning);
+        }
+
+        .toast.info {
+            background: var(--info);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .content {
+                padding: 24px 20px;
+            }
+
+            .profile-nav {
+                flex-wrap: wrap;
+            }
+
+            .profile-nav a,
+            .logout-btn {
+                flex: 1 0 50%;
+                min-width: 120px;
+                font-size: 0.9rem;
+                padding: 12px 16px;
+            }
+
+            .rating-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filters-container {
+                grid-template-columns: 1fr;
+            }
+
+            .rating-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .rating-score {
+                align-items: flex-start;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .modal-content {
+                margin: 20px;
+                width: calc(100% - 40px);
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="logo">🤝 JOB-MATCHING</div>
+                    <p class="subtitle">Community Ratings & Reviews</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="profile-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+                <!-- Navigation will be populated by JavaScript -->
+            </nav>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">
+                        <span>⭐</span>
+                        Ratings & Reviews
+                    </h1>
+                    <p class="page-description">Share your experience and discover what others say about employers and workers in our community</p>
+                </div>
+
+                <!-- Rating Statistics -->
+                <div class="rating-stats">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">My Rating</div>
+                            <div class="stat-icon">👤</div>
+                        </div>
+                        <div class="stat-number">
+                            <div class="star-rating" id="myRating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star empty">★</span>
+                            </div>
+                            <span style="font-size: 1rem; color: var(--gray);">4.2</span>
+                        </div>
+                        <div class="stat-label">Based on <span id="myReviewCount">8</span> reviews</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Reviews Given</div>
+                            <div class="stat-icon">📝</div>
+                        </div>
+                        <div class="stat-number" id="reviewsGiven">12</div>
+                        <div class="stat-label">Total reviews written</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Community Average</div>
+                            <div class="stat-icon">🌟</div>
+                        </div>
+                        <div class="stat-number">
+                            <div class="star-rating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star empty">★</span>
+                            </div>
+                            <span style="font-size: 1rem; color: var(--gray);">4.1</span>
+                        </div>
+                        <div class="stat-label">Platform-wide average</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Total Reviews</div>
+                            <div class="stat-icon">📊</div>
+                        </div>
+                        <div class="stat-number" id="totalReviews">247</div>
+                        <div class="stat-label">All community reviews</div>
+                    </div>
+                </div>
+
+                <!-- Action Section -->
+                <div class="action-section">
+                    <div class="action-title">Share Your Experience</div>
+                    <div class="action-description">
+                        Help the community by sharing your experience with employers or workers you've collaborated with
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn btn-primary" id="writeReviewBtn">
+                            <span>✏️</span>
+                            <span>Write a Review</span>
+                        </button>
+                        <button class="action-btn btn-secondary" id="viewMyReviewsBtn">
+                            <span>👁️</span>
+                            <span>My Reviews</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="filter-section">
+                    <div class="filter-header">
+                        <h3 class="filter-title">
+                            <span>🔍</span>
+                            Filter Reviews
+                        </h3>
+                        <button class="clear-filters-btn" id="clearFiltersBtn">Clear all filters</button>
+                    </div>
+                    
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label class="filter-label">Rating</label>
+                            <select class="filter-select" id="ratingFilter">
+                                <option value="">All Ratings</option>
+                                <option value="5">5 Stars</option>
+                                <option value="4">4+ Stars</option>
+                                <option value="3">3+ Stars</option>
+                                <option value="2">2+ Stars</option>
+                                <option value="1">1+ Stars</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Review Type</label>
+                            <select class="filter-select" id="typeFilter">
+                                <option value="">All Reviews</option>
+                                <option value="employer">Employer Reviews</option>
+                                <option value="worker">Worker Reviews</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Date Range</label>
+                            <select class="filter-select" id="dateFilter">
+                                <option value="">All Time</option>
+                                <option value="7">Last 7 days</option>
+                                <option value="30">Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Search</label>
+                            <input type="text" class="filter-input" id="searchFilter" placeholder="Search reviews...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ratings Container -->
+                <div class="ratings-container" id="ratingsContainer">
+                    <!-- Ratings will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Write Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Write a Review</h2>
+                <button class="modal-close" id="closeReviewModal">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label class="form-label" for="reviewTarget">Who are you reviewing?</label>
+                        <select class="form-select" id="reviewTarget" required>
+                            <option value="">Select who to review</option>
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="reviewRating">Rating *</label>
+                        <div class="star-input" id="starInput">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <input type="hidden" id="reviewRating" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="reviewTitle">Review Title *</label>
+                        <input type="text" class="form-input" id="reviewTitle" placeholder="Brief summary of your experience" required maxlength="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="reviewComment">Your Review *</label>
+                        <textarea class="form-textarea" id="reviewComment" placeholder="Share your detailed experience..." required maxlength="1000"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="reviewCategory">Category</label>
+                        <select class="form-select" id="reviewCategory">
+                            <option value="">Select category</option>
+                            <option value="communication">Communication</option>
+                            <option value="professionalism">Professionalism</option>
+                            <option value="work-quality">Work Quality</option>
+                            <option value="timeliness">Timeliness</option>
+                            <option value="payment">Payment</option>
+                            <option value="work-environment">Work Environment</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="cancelReview">Cancel</button>
+                        <button type="submit" class="btn-submit" id="submitReview">
+                            <span>📝</span>
+                            <span>Submit Review</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert"></div>
+
+    <script>
+        class RatingsManager {
+            constructor() {
+                this.currentUser = null;
+                this.allRatings = [];
+                this.filteredRatings = [];
+                this.currentRating = 0;
+                this.isLoading = false;
+                
+                this.init();
+            }
+
+            async init() {
+                try {
+                    await this.loadUserData();
+                    this.setupNavigation();
+                    this.setupEventListeners();
+                    await this.loadRatingsData();
+                    this.renderRatings();
+                    this.updateStatistics();
+                } catch (error) {
+                    console.error('Failed to initialize ratings page:', error);
+                    this.showToast('Failed to load ratings data', 'error');
+                }
+            }
+
+            async loadUserData() {
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                
+                if (!this.currentUser) {
+                    alert('Please log in to view ratings');
+                    window.location.href = 'login.html';
+                    return;
+                }
+            }
+
+            setupNavigation() {
+                const nav = document.getElementById('mainNav');
+                const currentPath = window.location.pathname.split('/').pop();
+                const isEmployer = this.currentUser.role === 'employer';
+
+                if (isEmployer) {
+                    nav.innerHTML = `
+                        <a href="employer_profile.html" ${currentPath === 'employer_profile.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">🏢</span>
+                            <span>Company Profile</span>
+                        </a>
+                        <a href="jobPosting.html" ${currentPath === 'jobPosting.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">📄</span>
+                            <span>Post Jobs</span>
+                        </a>
+                        <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">💬</span>
+                            <span>Messages</span>
+                        </a>
+                        <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">💳</span>
+                            <span>Payment</span>
+                        </a>
+                        <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">📋</span>
+                            <span>Rules</span>
+                        </a>
+                        <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">⭐</span>
+                            <span>Ratings</span>
+                        </a>
+                        <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">👥</span>
+                            <span>Community</span>
+                        </a>
+                        <a href="manage.html" ${currentPath === 'manage.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">📊</span>
+                            <span>Applications</span>
+                        </a>
+                    `;
+                } else {
+                    nav.innerHTML = `
+                        <a href="worker_profile.html" ${currentPath === 'worker_profile.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">👤</span>
+                            <span>About Me</span>
+                        </a>
+                        <a href="jobSearch.html" ${currentPath === 'jobSearch.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">🔍</span>
+                            <span>Job Search</span>
+                        </a>
+                        <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">💬</span>
+                            <span>Messages</span>
+                        </a>
+                        <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">💳</span>
+                            <span>Payment</span>
+                        </a>
+                        <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">📋</span>
+                            <span>Rules</span>
+                        </a>
+                        <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">⭐</span>
+                            <span>Ratings</span>
+                        </a>
+                        <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">👥</span>
+                            <span>Community</span>
+                        </a>
+                        <a href="workerVerification.html" ${currentPath === 'workerVerification.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">✅</span>
+                            <span>Verification</span>
+                        </a>
+                    `;
+                }
+
+                // Add logout button
+                const logoutBtn = document.createElement('button');
+                logoutBtn.className = 'logout-btn';
+                logoutBtn.innerHTML = '<span>🚪</span><span>Logout</span>';
+                logoutBtn.onclick = () => this.logout();
+                nav.appendChild(logoutBtn);
+            }
+
+            setupEventListeners() {
+                // Filter functionality
+                document.getElementById('clearFiltersBtn').addEventListener('click', () => this.clearFilters());
+                
+                // Modal functionality
+                document.getElementById('writeReviewBtn').addEventListener('click', () => this.openReviewModal());
+                document.getElementById('viewMyReviewsBtn').addEventListener('click', () => this.viewMyReviews());
+                document.getElementById('closeReviewModal').addEventListener('click', () => this.closeReviewModal());
+                document.getElementById('cancelReview').addEventListener('click', () => this.closeReviewModal());
+                document.getElementById('reviewForm').addEventListener('submit', (e) => this.handleReviewSubmit(e));
+
+                // Star rating
+                this.setupStarRating();
+
+                // Filter events
+                ['ratingFilter', 'typeFilter', 'dateFilter', 'searchFilter'].forEach(filterId => {
+                    document.getElementById(filterId).addEventListener('change', () => this.applyFilters());
+                });
+
+                document.getElementById('searchFilter').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.applyFilters();
+                    }
+                });
+
+                // Close modal when clicking outside
+                document.getElementById('reviewModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'reviewModal') {
+                        this.closeReviewModal();
+                    }
+                });
+            }
+
+            setupStarRating() {
+                const stars = document.querySelectorAll('#starInput .star');
+                stars.forEach((star, index) => {
+                    star.addEventListener('click', () => {
+                        this.currentRating = index + 1;
+                        document.getElementById('reviewRating').value = this.currentRating;
+                        this.updateStarDisplay();
+                    });
+
+                    star.addEventListener('mouseover', () => {
+                        this.highlightStars(index + 1);
+                    });
+                });
+
+                document.getElementById('starInput').addEventListener('mouseleave', () => {
+                    this.updateStarDisplay();
+                });
+            }
+
+            highlightStars(rating) {
+                const stars = document.querySelectorAll('#starInput .star');
+                stars.forEach((star, index) => {
+                    star.classList.toggle('active', index < rating);
+                });
+            }
+
+            updateStarDisplay() {
+                this.highlightStars(this.currentRating);
+            }
+
+            async loadRatingsData() {
+                try {
+                    this.allRatings = JSON.parse(localStorage.getItem('ratings') || '[]');
+                    
+                    // Add sample ratings if none exist
+                    if (this.allRatings.length === 0) {
+                        this.addSampleRatings();
+                    }
+                    
+                    this.filteredRatings = [...this.allRatings];
+                    this.populateReviewTargets();
+                    
+                } catch (error) {
+                    console.error('Failed to load ratings:', error);
+                    this.allRatings = [];
+                    this.filteredRatings = [];
+                }
+            }
+
+            addSampleRatings() {
+                const sampleRatings = [
+                    {
+                        id: `rating_${Date.now()}_1`,
+                        reviewerId: 'worker1',
+                        reviewerName: 'Sarah Johnson',
+                        reviewerRole: 'Software Developer',
+                        targetId: 'employer1',
+                        targetName: 'TechCorp Solutions',
+                        targetType: 'employer',
+                        rating: 5,
+                        title: 'Excellent company to work with',
+                        comment: 'Amazing team environment and great management. They really care about their employees and provide excellent growth opportunities.',
+                        category: 'work-environment',
+                        date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                        helpful: 12,
+                        tags: ['Professional', 'Great Benefits', 'Team Culture']
+                    },
+                    {
+                        id: `rating_${Date.now()}_2`,
+                        reviewerId: 'employer1',
+                        reviewerName: 'TechCorp HR',
+                        reviewerRole: 'Human Resources',
+                        targetId: 'worker2',
+                        targetName: 'Michael Chen',
+                        targetType: 'worker',
+                        rating: 4,
+                        title: 'Reliable and skilled developer',
+                        comment: 'Michael delivered quality work on time and was great to collaborate with. Professional communication throughout the project.',
+                        category: 'work-quality',
+                        date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+                        helpful: 8,
+                        tags: ['Reliable', 'Quality Work', 'Good Communication']
+                    }
+                ];
+
+                this.allRatings = sampleRatings;
+                localStorage.setItem('ratings', JSON.stringify(this.allRatings));
+                this.filteredRatings = [...this.allRatings];
+            }
+
+            populateReviewTargets() {
+                const select = document.getElementById('reviewTarget');
+                select.innerHTML = '<option value="">Select who to review</option>';
+
+                // Get applications and interactions
+                const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+                const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '{}');
+                
+                const targets = new Set();
+
+                if (this.currentUser.role === 'worker') {
+                    // Workers can review employers they've applied to
+                    applications
+                        .filter(app => app.applicantId === this.currentUser.id)
+                        .forEach(app => {
+                            if (app.employerId && !targets.has(app.employerId)) {
+                                targets.add(app.employerId);
+                                const option = document.createElement('option');
+                                option.value = `employer_${app.employerId}`;
+                                option.textContent = `${app.jobTitle} - Employer`;
+                                select.appendChild(option);
+                            }
+                        });
+                } else {
+                    // Employers can review workers who applied
+                    applications
+                        .filter(app => app.employerId === this.currentUser.id)
+                        .forEach(app => {
+                            if (app.applicantId && !targets.has(app.applicantId)) {
+                                targets.add(app.applicantId);
+                                const option = document.createElement('option');
+                                option.value = `worker_${app.applicantId}`;
+                                option.textContent = `${app.applicantName} - Worker`;
+                                select.appendChild(option);
+                            }
+                        });
+                }
+            }
+
+            openReviewModal() {
+                document.getElementById('reviewModal').classList.add('show');
+                this.currentRating = 0;
+                this.updateStarDisplay();
+                document.getElementById('reviewForm').reset();
+            }
+
+            closeReviewModal() {
+                document.getElementById('reviewModal').classList.remove('show');
+                this.currentRating = 0;
+                this.updateStarDisplay();
+            }
+
+            async handleReviewSubmit(e) {
+                e.preventDefault();
+
+                const submitBtn = document.getElementById('submitReview');
+                const target = document.getElementById('reviewTarget').value;
+                const rating = parseInt(document.getElementById('reviewRating').value);
+                const title = document.getElementById('reviewTitle').value.trim();
+                const comment = document.getElementById('reviewComment').value.trim();
+                const category = document.getElementById('reviewCategory').value;
+
+                if (!target || !rating || !title || !comment) {
+                    this.showToast('Please fill in all required fields', 'error');
+                    return;
+                }
+
+                // Check if already reviewed this target
+                const existingReview = this.allRatings.find(r => 
+                    r.reviewerId === this.currentUser.id && 
+                    r.targetId === target.split('_')[1]
+                );
+
+                if (existingReview) {
+                    this.showToast('You have already reviewed this person/company', 'warning');
+                    return;
+                }
+
+                try {
+                    // Show loading state
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span>⏳</span><span>Submitting...</span>';
+
+                    // Simulate API call
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+
+                    // Parse target
+                    const [targetType, targetId] = target.split('_');
+                    const targetName = document.getElementById('reviewTarget').selectedOptions[0].textContent.split(' - ')[0];
+
+                    // Create review
+                    const review = {
+                        id: `rating_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                        reviewerId: this.currentUser.id,
+                        reviewerName: this.currentUser.name || 'Anonymous',
+                        reviewerRole: this.currentUser.role === 'employer' ? 'Employer' : 'Worker',
+                        targetId: targetId,
+                        targetName: targetName,
+                        targetType: targetType,
+                        rating: rating,
+                        title: title,
+                        comment: comment,
+                        category: category || 'general',
+                        date: new Date().toISOString(),
+                        helpful: 0,
+                        tags: this.generateTags(rating, category)
+                    };
+
+                    // Save review
+                    this.allRatings.push(review);
+                    localStorage.setItem('ratings', JSON.stringify(this.allRatings));
+
+                    this.closeReviewModal();
+                    this.applyFilters();
+                    this.updateStatistics();
+                    this.showToast('Review submitted successfully!', 'success');
+
+                } catch (error) {
+                    console.error('Failed to submit review:', error);
+                    this.showToast('Failed to submit review', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>📝</span><span>Submit Review</span>';
+                }
+            }
+
+            generateTags(rating, category) {
+                const tags = [];
+                
+                if (rating >= 4) {
+                    tags.push('Positive Experience');
+                }
+                
+                if (category) {
+                    const categoryTags = {
+                        communication: 'Good Communication',
+                        professionalism: 'Professional',
+                        'work-quality': 'Quality Work',
+                        timeliness: 'On Time',
+                        payment: 'Payment Issues',
+                        'work-environment': 'Great Environment'
+                    };
+                    
+                    if (categoryTags[category]) {
+                        tags.push(categoryTags[category]);
+                    }
+                }
+                
+                return tags;
+            }
+
+            applyFilters() {
+                let filtered = [...this.allRatings];
+                
+                // Rating filter
+                const minRating = document.getElementById('ratingFilter').value;
+                if (minRating) {
+                    filtered = filtered.filter(rating => rating.rating >= parseInt(minRating));
+                }
+                
+                // Type filter
+                const type = document.getElementById('typeFilter').value;
+                if (type) {
+                    filtered = filtered.filter(rating => rating.targetType === type);
+                }
+                
+                // Date filter
+                const dateRange = document.getElementById('dateFilter').value;
+                if (dateRange) {
+                    const days = parseInt(dateRange);
+                    const cutoffDate = new Date();
+                    cutoffDate.setDate(cutoffDate.getDate() - days);
+                    
+                    filtered = filtered.filter(rating => {
+                        const ratingDate = new Date(rating.date);
+                        return ratingDate >= cutoffDate;
+                    });
+                }
+                
+                // Search filter
+                const searchTerm = document.getElementById('searchFilter').value.toLowerCase().trim();
+                if (searchTerm) {
+                    filtered = filtered.filter(rating => 
+                        rating.title.toLowerCase().includes(searchTerm) ||
+                        rating.comment.toLowerCase().includes(searchTerm) ||
+                        rating.targetName.toLowerCase().includes(searchTerm) ||
+                        rating.reviewerName.toLowerCase().includes(searchTerm)
+                    );
+                }
+                
+                this.filteredRatings = filtered;
+                this.renderRatings();
+            }
+
+            clearFilters() {
+                document.getElementById('ratingFilter').value = '';
+                document.getElementById('typeFilter').value = '';
+                document.getElementById('dateFilter').value = '';
+                document.getElementById('searchFilter').value = '';
+                
+                this.filteredRatings = [...this.allRatings];
+                this.renderRatings();
+            }
+
+            renderRatings() {
+                const container = document.getElementById('ratingsContainer');
+                
+                if (this.filteredRatings.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-ratings">
+                            <i>⭐</i>
+                            <h3>No reviews found</h3>
+                            <p>No reviews match your current filters, or no reviews have been submitted yet. Be the first to share your experience!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = this.filteredRatings.map(rating => this.renderRatingCard(rating)).join('');
+            }
+
+            renderRatingCard(rating) {
+                const timeAgo = this.getTimeAgo(rating.date);
+                const stars = this.renderStars(rating.rating);
+                
+                return `
+                    <div class="rating-card">
+                        <div class="rating-header">
+                            <div class="rating-info">
+                                <div class="rater-info">
+                                    <div class="rater-name">${this.escapeHtml(rating.reviewerName)}</div>
+                                    <div class="rater-role">${rating.reviewerRole}</div>
+                                </div>
+                                <div class="rating-score">
+                                    <div class="rating-stars">${stars}</div>
+                                    <div class="rating-date">${timeAgo}</div>
+                                </div>
+                            </div>
+                            <div class="rating-subject">
+                                Review for: ${this.escapeHtml(rating.targetName)} (${rating.targetType})
+                            </div>
+                        </div>
+                        
+                        <div class="rating-body">
+                            <h4 style="margin-bottom: 12px; color: var(--dark);">${this.escapeHtml(rating.title)}</h4>
+                            <div class="rating-comment">${this.escapeHtml(rating.comment)}</div>
+                            
+                            ${rating.tags && rating.tags.length > 0 ? `
+                            <div class="rating-tags">
+                                ${rating.tags.map(tag => {
+                                    const tagClass = rating.rating >= 4 ? 'positive' : rating.rating <= 2 ? 'negative' : '';
+                                    return `<span class="rating-tag ${tagClass}">${this.escapeHtml(tag)}</span>`;
+                                }).join('')}
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderStars(rating) {
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    stars += `<span class="star ${i <= rating ? '' : 'empty'}">★</span>`;
+                }
+                return stars;
+            }
+
+            updateStatistics() {
+                // Update review count given by current user
+                const userReviews = this.allRatings.filter(r => r.reviewerId === this.currentUser.id);
+                document.getElementById('reviewsGiven').textContent = userReviews.length;
+
+                // Update total reviews
+                document.getElementById('totalReviews').textContent = this.allRatings.length;
+
+                // Update user's rating (reviews about current user)
+                const reviewsAboutUser = this.allRatings.filter(r => r.targetId === this.currentUser.id);
+                if (reviewsAboutUser.length > 0) {
+                    const avgRating = reviewsAboutUser.reduce((sum, r) => sum + r.rating, 0) / reviewsAboutUser.length;
+                    const roundedRating = Math.round(avgRating * 10) / 10;
+                    
+                    // Update my rating display
+                    const myRatingContainer = document.getElementById('myRating');
+                    myRatingContainer.innerHTML = this.renderStars(Math.round(avgRating)) + 
+                        `<span style="font-size: 1rem; color: var(--gray); margin-left: 8px;">${roundedRating}</span>`;
+                    
+                    document.getElementById('myReviewCount').textContent = reviewsAboutUser.length;
+                }
+            }
+
+            viewMyReviews() {
+                // Filter to show only reviews written by current user
+                document.getElementById('searchFilter').value = this.currentUser.name || '';
+                this.applyFilters();
+            }
+
+            getTimeAgo(dateString) {
+                const date = new Date(dateString);
+                const now = new Date();
+                const diffInDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+
+                if (diffInDays === 0) {
+                    return 'Today';
+                } else if (diffInDays === 1) {
+                    return 'Yesterday';
+                } else if (diffInDays < 7) {
+                    return `${diffInDays} days ago`;
+                } else if (diffInDays < 30) {
+                    const weeks = Math.floor(diffInDays / 7);
+                    return `${weeks} week${weeks !== 1 ? 's' : ''} ago`;
+                } else {
+                    return date.toLocaleDateString();
+                }
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.className = `toast show ${type}`;
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+
+                setTimeout(() => {
+                    toast.className = 'toast';
+                }, 3300);
+            }
+
+            logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+
+        // Global variable for onclick handlers
+        let ratingsManager;
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            ratingsManager = new RatingsManager();
+            
+            // Make available globally for onclick handlers
+            window.ratingsManager = ratingsManager;
+        });
+    </script>
+</body>
+</html>

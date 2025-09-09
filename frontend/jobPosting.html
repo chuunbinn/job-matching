@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-MATCHING | Post a Job</title>
+    <meta name="description" content="Post job opportunities and find skilled workers">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #f8961e;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --gray: #adb5bd;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,80 0,100"/></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .profile-nav {
+            display: flex;
+            background: var(--dark);
+            overflow-x: auto;
+        }
+
+        .profile-nav::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .profile-nav::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .profile-nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 20px;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+
+        .profile-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nav a.active {
+            background: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        .profile-nav a .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .page-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Progress Steps */
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 16px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .step.completed {
+            background: var(--success);
+            color: white;
+        }
+
+        .step.pending {
+            background: #f3f4f6;
+            color: var(--gray);
+        }
+
+        .step-icon {
+            font-size: 1rem;
+        }
+
+        /* Job Form */
+        .job-posting-form {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 24px 32px;
+            text-align: center;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .form-body {
+            padding: 40px 32px;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        .section-icon {
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .required {
+            color: var(--danger);
+            margin-left: 4px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-input.error,
+        .form-select.error,
+        .form-textarea.error {
+            border-color: var(--danger);
+            background: #fef2f2;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .char-count.warning {
+            color: var(--warning);
+        }
+
+        .char-count.danger {
+            color: var(--danger);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .benefit-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .benefit-label {
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        /* Salary Section */
+        .salary-type {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .radio-label {
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .salary-range {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .salary-separator {
+            text-align: center;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        /* Submit Section */
+        .form-footer {
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 2px solid #f3f4f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 200px;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .submit-btn .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .submit-btn.loading .loading {
+            display: inline-block;
+        }
+
+        .submit-btn.loading .btn-text {
+            opacity: 0.7;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .draft-note {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 480px;
+            margin: 20px;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 12px;
+        }
+
+        .success-message {
+            color: var(--gray);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: var(--dark);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .content {
+                padding: 24px 20px;
+            }
+
+            .profile-nav {
+                flex-wrap: wrap;
+            }
+
+            .profile-nav a {
+                flex: 1 0 50%;
+                min-width: 120px;
+                font-size: 0.9rem;
+                padding: 12px 16px;
+            }
+
+            .form-body {
+                padding: 24px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .salary-range {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .salary-separator {
+                display: none;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-steps {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .success-content {
+                margin: 16px;
+                padding: 32px 24px;
+            }
+
+            .success-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles for keyboard navigation */
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus,
+        .submit-btn:focus,
+        .benefit-checkbox:focus,
+        .radio-input:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="logo">JOB-MATCHING</div>
+                    <p class="subtitle">Post Your Job Opportunity</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="profile-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+                <!-- Navigation will be populated by JavaScript -->
+            </nav>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Create Job Posting</h1>
+                    <p class="page-description">Find the perfect candidate for your open position</p>
+                </div>
+
+                <!-- Progress Steps -->
+                <div class="progress-container">
+                    <div class="progress-steps">
+                        <div class="step active" id="step1">
+                            <span class="step-icon">📝</span>
+                            <span>Job Details</span>
+                        </div>
+                        <div class="step pending" id="step2">
+                            <span class="step-icon">💰</span>
+                            <span>Requirements</span>
+                        </div>
+                        <div class="step pending" id="step3">
+                            <span class="step-icon">📋</span>
+                            <span>Review & Post</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Posting Form -->
+                <div class="job-posting-form">
+                    <div class="form-header">
+                        <h2 class="form-title">Job Information</h2>
+                        <p class="form-subtitle">Provide details about the position you're hiring for</p>
+                    </div>
+
+                    <form id="jobPostForm" class="form-body" novalidate>
+                        <!-- Basic Information Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <span class="section-icon">📝</span>
+                                Basic Information
+                            </h3>
+
+                            <div class="form-group">
+                                <label for="jobTitle" class="form-label">
+                                    Job Title <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="jobTitle" 
+                                    name="jobTitle"
+                                    class="form-input"
+                                    placeholder="e.g., Senior Software Engineer, Marketing Manager"
+                                    required
+                                    maxlength="100"
+                                >
+                                <div class="error-message" id="jobTitleError">
+                                    <span>⚠️</span>
+                                    <span class="error-text">Please enter a job title</span>
+                                </div>
+                                <div class="help-text">
+                                    Use a clear, specific job title that candidates will search for
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="jobCategory" class="form-label">
+                                        Job Category <span class="required">*</span>
+                                    </label>
+                                    <select id="jobCategory" name="jobCategory" class="form-select" required>
+                                        <option value="">Select category</option>
+                                        <option value="Technology">Technology</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Finance">Finance</option>
+                                        <option value="Healthcare">Healthcare</option>
+                                        <option value="Education">Education</option>
+                                        <option value="Design">Design</option>
+                                        <option value="Sales">Sales</option>
+                                        <option value="Operations">Operations</option>
+                                        <option value="Human Resources">Human Resources</option>
+                                        <option value="Customer Service">Customer Service</option>
+                                        <option value="Manufacturing">Manufacturing</option>
+                                        <option value="Construction">Construction</option>
+                                        <option value="Transportation">Transportation</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="error-message" id="jobCategoryError">
+                                        <span>⚠️</span>
+                                        <span class="error-text">Please select a category</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="jobType" class="form-label">
+                                        Employment Type <span class="required">*</span>
+                                    </label>
+                                    <select id="jobType" name="jobType" class="form-select" required>
+                                        <option value="">Select job type</option>
+                                        <option value="Full-time">Full-time</option>
+                                        <option value="Part-time">Part-time</option>
+                                        <option value="Contract">Contract</option>
+                                        <option value="Temporary">Temporary</option>
+                                        <option value="Internship">Internship</option>
+                                        <option value="Freelance">Freelance</option>
+                                        <option value="Remote">Remote</option>
+                                    </select>
+                                    <div class="error-message" id="jobTypeError">
+                                        <span>⚠️</span>
+                                        <span class="error-text">Please select a job type</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="location" class="form-label">
+                                        Location <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="location" 
+                                        name="location"
+                                        class="form-input"
+                                        placeholder="e.g., New York, NY or Remote"
+                                        required
+                                        maxlength="100"
+                                    >
+                                    <div class="error-message" id="locationError">
+                                        <span>⚠️</span>
+                                        <span class="error-text">Please enter a location</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="experienceLevel" class="form-label">
+                                        Experience Level <span class="required">*</span>
+                                    </label>
+                                    <select id="experienceLevel" name="experienceLevel" class="form-select" required>
+                                        <option value="">Select experience level</option>
+                                        <option value="Entry Level">Entry Level (0-2 years)</option>
+                                        <option value="Mid Level">Mid Level (2-5 years)</option>
+                                        <option value="Senior Level">Senior Level (5+ years)</option>
+                                        <option value="Executive">Executive / Leadership</option>
+                                        <option value="Any">Any Experience Level</option>
+                                    </select>
+                                    <div class="error-message" id="experienceLevelError">
+                                        <span>⚠️</span>
+                                        <span class="error-text">Please select experience level</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Description Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <span class="section-icon">📋</span>
+                                Job Description
+                            </h3>
+
+                            <div class="form-group">
+                                <label for="jobDescription" class="form-label">
+                                    Job Description <span class="required">*</span>
+                                </label>
+                                <textarea 
+                                    id="jobDescription" 
+                                    name="jobDescription"
+                                    class="form-textarea"
+                                    placeholder="Describe the role, responsibilities, and what makes this opportunity unique..."
+                                    required
+                                    maxlength="2000"
+                                    rows="6"
+                                ></textarea>
+                                <div class="char-count" id="descCharCount">0/2000 characters</div>
+                                <div class="error-message" id="jobDescriptionError">
+                                    <span>⚠️</span>
+                                    <span class="error-text">Please enter a job description (minimum 100 characters)</span>
+                                </div>
+                                <div class="help-text">
+                                    Include key responsibilities, required skills, company culture, and growth opportunities
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jobRequirements" class="form-label">
+                                    Requirements & Qualifications
+                                </label>
+                                <textarea 
+                                    id="jobRequirements" 
+                                    name="jobRequirements"
+                                    class="form-textarea"
+                                    placeholder="List required skills, education, certifications, and experience..."
+                                    maxlength="1000"
+                                    rows="4"
+                                ></textarea>
+                                <div class="char-count" id="reqCharCount">0/1000 characters</div>
+                                <div class="help-text">
+                                    Specify must-have qualifications vs. nice-to-have skills
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Compensation Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <span class="section-icon">💰</span>
+                                Compensation & Benefits
+                            </h3>
+
+                            <div class="form-group">
+                                <label class="form-label">Salary Information</label>
+                                <div class="salary-type">
+                                    <div class="radio-group">
+                                        <input type="radio" id="salaryRange" name="salaryType" value="range" class="radio-input" checked>
+                                        <label for="salaryRange" class="radio-label">Salary Range</label>
+                                    </div>
+                                    <div class="radio-group">
+                                        <input type="radio" id="salaryFixed" name="salaryType" value="fixed" class="radio-input">
+                                        <label for="salaryFixed" class="radio-label">Fixed Salary</label>
+                                    </div>
+                                    <div class="radio-group">
+                                        <input type="radio" id="salaryNegotiable" name="salaryType" value="negotiable" class="radio-input">
+                                        <label for="salaryNegotiable" class="radio-label">Negotiable</label>
+                                    </div>
+                                </div>
+
+                                <div class="salary-range" id="salaryInputs">
+                                    <div class="form-group">
+                                        <input 
+                                            type="number" 
+                                            id="salaryMin" 
+                                            name="salaryMin"
+                                            class="form-input"
+                                            placeholder="Minimum (RM)"
+                                            min="1000"
+                                            max="500000"
+                                            step="100"
+                                        >
+                                    </div>
+                                    <div class="salary-separator">to</div>
+                                    <div class="form-group">
+                                        <input 
+                                            type="number" 
+                                            id="salaryMax" 
+                                            name="salaryMax"
+                                            class="form-input"
+                                            placeholder="Maximum (RM)"
+                                            min="1000"
+                                            max="500000"
+                                            step="100"
+                                        >
+                                    </div>
+                                </div>
+                                
+                                <div class="help-text">
+                                    Transparent salary information attracts more qualified candidates
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Benefits & Perks</label>
+                                <div class="benefits-grid">
+                                    <div class="benefit-item">
+                                        <input type="checkbox" id="healthInsurance" name="benefits" value="Health Insurance" class="benefit-checkbox">
+                                        <label for="healthInsurance" class="benefit-label">Health Insurance</label>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <input type="checkbox" id="dentalInsurance" name="benefits" value="Dental Insurance" class="benefit-checkbox">
+                                        <label for="dentalInsurance" class="benefit-label">Dental Insurance</label>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <input type="checkbox" id="paidTimeOff" name="benefits" value="Paid Time Off" class="benefit-checkbox">
+                                        <label for="paidTimeOff" class="benefit-label">Paid Time Off</label>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <input type="checkbox" id="retirement" name="benefits" value="Retirement Plan" class="benefit-checkbox">
+                                        <label for="retirement" class="benefit-label">Retirement Plan</label>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <input type="checkbox" id="flexibleHours" name="benefits" value="Flexible Hours" class="benefit-checkbox">
+                                        <label for="flexibleHours" class="benefit-label">Flexible Hours</label>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <input type="checkbox" id="workFromHome" name="benefits" value="Remote Work" class="benefit-checkbox">
+                                        <label for="workFromHome" class="benefit-label">Remote Work</label>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <input type="checkbox" id="professionalDev" name="benefits" value="Professional Development" class="benefit-checkbox">
+                                        <label for="professionalDev" class="benefit-label">Professional Development</label>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <input type="checkbox" id="gymMembership" name="benefits" value="Gym Membership" class="benefit-checkbox">
+                                        <label for="gymMembership" class="benefit-label">Gym Membership</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Application Details Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <span class="section-icon">📨</span>
+                                Application Details
+                            </h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="applicationDeadline" class="form-label">
+                                        Application Deadline
+                                    </label>
+                                    <input 
+                                        type="date" 
+                                        id="applicationDeadline" 
+                                        name="applicationDeadline"
+                                        class="form-input"
+                                        min=""
+                                    >
+                                    <div class="help-text">
+                                        Leave empty for no deadline
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="positionsAvailable" class="form-label">
+                                        Number of Positions
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="positionsAvailable" 
+                                        name="positionsAvailable"
+                                        class="form-input"
+                                        placeholder="1"
+                                        min="1"
+                                        max="100"
+                                        value="1"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="applicationInstructions" class="form-label">
+                                    Application Instructions
+                                </label>
+                                <textarea 
+                                    id="applicationInstructions" 
+                                    name="applicationInstructions"
+                                    class="form-textarea"
+                                    placeholder="Provide specific instructions for how candidates should apply..."
+                                    maxlength="500"
+                                    rows="3"
+                                ></textarea>
+                                <div class="char-count" id="instCharCount">0/500 characters</div>
+                                <div class="help-text">
+                                    Include any specific documents required or application process details
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Footer -->
+                        <div class="form-footer">
+                            <button type="submit" class="submit-btn" id="submitButton">
+                                <div class="loading"></div>
+                                <span class="btn-text">
+                                    <span>🚀</span>
+                                    <span>Post Job</span>
+                                </span>
+                            </button>
+                            <p class="draft-note">Your job posting will be reviewed and published within 24 hours</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">🎉</div>
+            <h3 class="success-title">Job Posted Successfully!</h3>
+            <p class="success-message">
+                Your job posting has been submitted and will be reviewed by our team. 
+                It will be visible to candidates within 24 hours.
+            </p>
+            <div class="success-actions">
+                <button class="btn-secondary" onclick="closeSuccessModal()">Post Another Job</button>
+                <button class="btn-primary" onclick="window.location.href='manage.html'">View Applications</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class JobPostingManager {
+            constructor() {
+                this.currentUser = null;
+                this.isLoading = false;
+                this.init();
+            }
+
+            async init() {
+                try {
+                    this.loadUserData();
+                    this.setupNavigation();
+                    this.setupEventListeners();
+                    this.setupFormValidation();
+                    this.setupCharacterCounters();
+                    this.setMinDate();
+                } catch (error) {
+                    console.error('Failed to initialize job posting:', error);
+                    this.showToast('Failed to load page', 'error');
+                }
+            }
+
+            loadUserData() {
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+                if (!this.currentUser) {
+                    alert('Please log in first');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                if (this.currentUser.role !== 'employer') {
+                    alert('Only employers can post jobs');
+                    window.location.href = 'worker_profile.html';
+                    return;
+                }
+
+                // Pre-fill company name if available
+                const companyName = this.currentUser.company || this.currentUser.companyName;
+                if (companyName) {
+                    // We could add a company field to the form if needed
+                }
+            }
+
+            setupNavigation() {
+                const nav = document.getElementById('mainNav');
+                const currentPath = window.location.pathname.split('/').pop();
+
+                nav.innerHTML = `
+                    <a href="employer_profile.html" ${currentPath === 'employer_profile.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">🏢</span>
+                        <span>Company Profile</span>
+                    </a>
+                    <a href="jobPosting.html" ${currentPath === 'jobPosting.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">📝</span>
+                        <span>Post Jobs</span>
+                    </a>
+                    <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">💬</span>
+                        <span>Messages</span>
+                    </a>
+                    <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">💳</span>
+                        <span>Payment</span>
+                    </a>
+                    <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">📋</span>
+                        <span>Rules</span>
+                    </a>
+                    <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">⭐</span>
+                        <span>Ratings</span>
+                    </a>
+                    <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">👥</span>
+                        <span>Community</span>
+                    </a>
+                    <a href="manage.html" ${currentPath === 'manage.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">📊</span>
+                        <span>Applications</span>
+                    </a>
+                `;
+            }
+
+            setupEventListeners() {
+                const form = document.getElementById('jobPostForm');
+                form.addEventListener('submit', this.handleSubmit.bind(this));
+
+                // Salary type radio buttons
+                document.querySelectorAll('input[name="salaryType"]').forEach(radio => {
+                    radio.addEventListener('change', this.handleSalaryTypeChange.bind(this));
+                });
+
+                // Real-time validation
+                const requiredFields = ['jobTitle', 'jobCategory', 'jobType', 'location', 'experienceLevel', 'jobDescription'];
+                requiredFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (field) {
+                        field.addEventListener('blur', () => this.validateField(fieldId));
+                        field.addEventListener('input', () => this.clearFieldError(fieldId));
+                    }
+                });
+            }
+
+            setupFormValidation() {
+                // Custom validation messages
+                const fields = {
+                    jobTitle: 'Please enter a descriptive job title',
+                    jobCategory: 'Please select a job category',
+                    jobType: 'Please select an employment type',
+                    location: 'Please specify the job location',
+                    experienceLevel: 'Please select the required experience level',
+                    jobDescription: 'Please provide a detailed job description (minimum 100 characters)'
+                };
+
+                Object.keys(fields).forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (field) {
+                        field.addEventListener('invalid', (e) => {
+                            e.preventDefault();
+                            this.showFieldError(fieldId, fields[fieldId]);
+                        });
+                    }
+                });
+            }
+
+            setupCharacterCounters() {
+                const counters = [
+                    { fieldId: 'jobDescription', counterId: 'descCharCount', maxLength: 2000 },
+                    { fieldId: 'jobRequirements', counterId: 'reqCharCount', maxLength: 1000 },
+                    { fieldId: 'applicationInstructions', counterId: 'instCharCount', maxLength: 500 }
+                ];
+
+                counters.forEach(({ fieldId, counterId, maxLength }) => {
+                    const field = document.getElementById(fieldId);
+                    const counter = document.getElementById(counterId);
+
+                    if (field && counter) {
+                        field.addEventListener('input', () => {
+                            const length = field.value.length;
+                            counter.textContent = `${length}/${maxLength} characters`;
+
+                            // Update counter color based on usage
+                            counter.className = 'char-count';
+                            if (length > maxLength * 0.9) {
+                                counter.classList.add('danger');
+                            } else if (length > maxLength * 0.7) {
+                                counter.classList.add('warning');
+                            }
+                        });
+                    }
+                });
+            }
+
+            setMinDate() {
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('applicationDeadline').min = today;
+            }
+
+            handleSalaryTypeChange(e) {
+                const salaryInputs = document.getElementById('salaryInputs');
+                const salaryType = e.target.value;
+
+                if (salaryType === 'negotiable') {
+                    salaryInputs.style.display = 'none';
+                } else {
+                    salaryInputs.style.display = 'grid';
+                    
+                    if (salaryType === 'fixed') {
+                        document.getElementById('salaryMax').style.display = 'none';
+                        document.querySelector('.salary-separator').style.display = 'none';
+                        document.getElementById('salaryMin').placeholder = 'Salary Amount (RM)';
+                    } else {
+                        document.getElementById('salaryMax').style.display = 'block';
+                        document.querySelector('.salary-separator').style.display = 'block';
+                        document.getElementById('salaryMin').placeholder = 'Minimum (RM)';
+                    }
+                }
+            }
+
+            validateField(fieldId) {
+                const field = document.getElementById(fieldId);
+                const value = field.value.trim();
+
+                switch (fieldId) {
+                    case 'jobTitle':
+                        if (!value) {
+                            this.showFieldError(fieldId, 'Job title is required');
+                            return false;
+                        }
+                        if (value.length < 5) {
+                            this.showFieldError(fieldId, 'Job title must be at least 5 characters');
+                            return false;
+                        }
+                        break;
+
+                    case 'jobDescription':
+                        if (!value) {
+                            this.showFieldError(fieldId, 'Job description is required');
+                            return false;
+                        }
+                        if (value.length < 100) {
+                            this.showFieldError(fieldId, 'Job description must be at least 100 characters');
+                            return false;
+                        }
+                        break;
+
+                    case 'jobCategory':
+                    case 'jobType':
+                    case 'location':
+                    case 'experienceLevel':
+                        if (!value) {
+                            this.showFieldError(fieldId, 'This field is required');
+                            return false;
+                        }
+                        break;
+                }
+
+                this.clearFieldError(fieldId);
+                return true;
+            }
+
+            showFieldError(fieldId, message) {
+                const field = document.getElementById(fieldId);
+                const errorElement = document.getElementById(`${fieldId}Error`);
+
+                field.classList.add('error');
+                if (errorElement) {
+                    errorElement.querySelector('.error-text').textContent = message;
+                    errorElement.classList.add('show');
+                }
+            }
+
+            clearFieldError(fieldId) {
+                const field = document.getElementById(fieldId);
+                const errorElement = document.getElementById(`${fieldId}Error`);
+
+                field.classList.remove('error');
+                if (errorElement) {
+                    errorElement.classList.remove('show');
+                }
+            }
+
+            async handleSubmit(e) {
+                e.preventDefault();
+
+                if (this.isLoading) return;
+
+                // Validate all required fields
+                const requiredFields = ['jobTitle', 'jobCategory', 'jobType', 'location', 'experienceLevel', 'jobDescription'];
+                let isValid = true;
+
+                requiredFields.forEach(fieldId => {
+                    if (!this.validateField(fieldId)) {
+                        isValid = false;
+                    }
+                });
+
+                if (!isValid) {
+                    this.showToast('Please fix the errors in the form', 'error');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('submitButton');
+                this.setLoadingState(submitBtn, true);
+
+                try {
+                    // Simulate API call
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+
+                    // Collect form data
+                    const jobData = this.collectFormData();
+
+                    // Save job
+                    this.saveJob(jobData);
+
+                    // Show success
+                    this.showSuccessModal();
+
+                } catch (error) {
+                    console.error('Failed to post job:', error);
+                    this.showToast('Failed to post job. Please try again.', 'error');
+                } finally {
+                    this.setLoadingState(submitBtn, false);
+                }
+            }
+
+            collectFormData() {
+                const form = document.getElementById('jobPostForm');
+                const formData = new FormData(form);
+
+                // Collect benefits
+                const benefits = [];
+                document.querySelectorAll('input[name="benefits"]:checked').forEach(checkbox => {
+                    benefits.push(checkbox.value);
+                });
+
+                // Determine salary
+                const salaryType = document.querySelector('input[name="salaryType"]:checked').value;
+                let salary = 'Negotiable';
+
+                if (salaryType === 'fixed') {
+                    const amount = document.getElementById('salaryMin').value;
+                    if (amount) salary = `RM ${parseInt(amount).toLocaleString()}`;
+                } else if (salaryType === 'range') {
+                    const min = document.getElementById('salaryMin').value;
+                    const max = document.getElementById('salaryMax').value;
+                    if (min && max) {
+                        salary = `RM ${parseInt(min).toLocaleString()} - RM ${parseInt(max).toLocaleString()}`;
+                    } else if (min) {
+                        salary = `From RM ${parseInt(min).toLocaleString()}`;
+                    }
+                }
+
+                return {
+                    id: this.generateJobId(),
+                    title: formData.get('jobTitle').trim(),
+                    description: formData.get('jobDescription').trim(),
+                    requirements: formData.get('jobRequirements').trim() || 'Not specified',
+                    company: this.currentUser.company || this.currentUser.companyName || 'Company',
+                    category: formData.get('jobCategory'),
+                    type: formData.get('jobType'),
+                    location: formData.get('location').trim(),
+                    experienceLevel: formData.get('experienceLevel'),
+                    salary: salary,
+                    benefits: benefits,
+                    deadline: formData.get('applicationDeadline') || null,
+                    positions: parseInt(formData.get('positionsAvailable')) || 1,
+                    instructions: formData.get('applicationInstructions').trim() || 'Apply through the platform',
+                    employerId: this.currentUser.id,
+                    employerEmail: this.currentUser.email,
+                    status: 'Open',
+                    postedDate: new Date().toISOString(),
+                    applicationsCount: 0
+                };
+            }
+
+            saveJob(jobData) {
+                // Save to jobs array
+                const jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
+                jobs.push(jobData);
+                localStorage.setItem('jobs', JSON.stringify(jobs));
+
+                console.log('Job saved successfully:', jobData);
+            }
+
+            generateJobId() {
+                return 'job_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            }
+
+            showSuccessModal() {
+                document.getElementById('successModal').style.display = 'flex';
+            }
+
+            setLoadingState(button, loading) {
+                this.isLoading = loading;
+                button.disabled = loading;
+                button.classList.toggle('loading', loading);
+            }
+
+            showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+                toast.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    color: white;
+                    z-index: 1000;
+                    animation: slideIn 0.3s ease;
+                    max-width: 300px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                `;
+
+                const colors = {
+                    success: '#28a745',
+                    error: '#dc3545',
+                    warning: '#f8961e',
+                    info: '#17a2b8'
+                };
+
+                toast.style.background = colors[type] || colors.info;
+                toast.textContent = message;
+
+                document.body.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.animation = 'slideOut 0.3s ease forwards';
+                    setTimeout(() => {
+                        if (document.body.contains(toast)) {
+                            document.body.removeChild(toast);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+        }
+
+        // Global functions for modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+            // Reset form
+            document.getElementById('jobPostForm').reset();
+            document.querySelectorAll('.char-count').forEach(counter => {
+                counter.textContent = counter.textContent.replace(/\d+/, '0');
+                counter.className = 'char-count';
+            });
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new JobPostingManager();
+        });
+
+        // Add toast animations
+        const toastStyles = document.createElement('style');
+        toastStyles.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(toastStyles);
+    </script>
+</body>
+</html>

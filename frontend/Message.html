@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-MATCHING | Messages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #f8961e;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --gray: #adb5bd;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,80 0,100"/></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .profile-nav {
+            display: flex;
+            background: var(--dark);
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--dark);
+        }
+
+        .profile-nav::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .profile-nav::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .profile-nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 20px;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+
+        .profile-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nav a.active {
+            background: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        .profile-nav a .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 140px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        /* Message Container */
+        .message-container {
+            display: flex;
+            height: 600px;
+            background: white;
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* Conversation List */
+        .conversation-list {
+            width: 350px;
+            border-right: 1px solid #e5e7eb;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conversation-header {
+            padding: 24px;
+            border-bottom: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .conversation-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .new-message-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .new-message-btn:hover {
+            background: var(--secondary);
+        }
+
+        .conversation-search {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .conversations-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .conversation-card {
+            padding: 16px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            background: white;
+            border: 1px solid #e5e7eb;
+        }
+
+        .conversation-card:hover {
+            background: #f0f7ff;
+            border-color: var(--accent);
+        }
+
+        .conversation-card.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .conversation-card.active .conversation-name,
+        .conversation-card.active .conversation-job,
+        .conversation-card.active .conversation-preview,
+        .conversation-card.active .conversation-time {
+            color: white;
+        }
+
+        .conversation-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .conversation-card.active .conversation-avatar {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .conversation-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .conversation-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--dark);
+        }
+
+        .conversation-job {
+            color: var(--primary);
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conversation-card.active .conversation-job {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .conversation-preview {
+            color: var(--gray);
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conversation-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        .conversation-time {
+            color: var(--gray);
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        .unread-badge {
+            background: var(--danger);
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .conversation-card.active .unread-badge {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary);
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e5e7eb;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .chat-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .chat-details h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .chat-job {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .chat-status {
+            font-size: 0.8rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .online-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-action-btn {
+            background: none;
+            border: 1px solid #e5e7eb;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chat-action-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #fafbfc 0%, #ffffff 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            max-width: 70%;
+            animation: messageSlideIn 0.3s ease;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.sent {
+            align-self: flex-end;
+        }
+
+        .message.received {
+            align-self: flex-start;
+        }
+
+        .message-content {
+            padding: 14px 18px;
+            border-radius: 18px;
+            position: relative;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .message.sent .message-content {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-bottom-right-radius: 6px;
+        }
+
+        .message.received .message-content {
+            background: #f1f3f4;
+            color: var(--dark);
+            border-bottom-left-radius: 6px;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 6px;
+            align-self: flex-end;
+            padding: 0 4px;
+        }
+
+        .message.received .message-time {
+            align-self: flex-start;
+        }
+
+        .message-status {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 4px;
+            align-self: flex-end;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Chat Input */
+        .chat-input {
+            padding: 20px 24px;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .input-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 8px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .input-container:focus-within {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .message-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: none;
+            max-height: 120px;
+            min-height: 20px;
+        }
+
+        .message-input:focus {
+            outline: none;
+        }
+
+        .message-input::placeholder {
+            color: var(--gray);
+        }
+
+        .input-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .attachment-btn {
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .attachment-btn:hover {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .send-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .send-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 8px 16px;
+            color: var(--gray);
+            font-size: 0.85rem;
+            font-style: italic;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .typing-dots {
+            display: inline-flex;
+            gap: 2px;
+        }
+
+        .typing-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gray);
+            animation: typingPulse 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingPulse {
+            0%, 60%, 100% {
+                opacity: 0.4;
+            }
+            30% {
+                opacity: 1;
+            }
+        }
+
+        /* Empty State */
+        .no-conversation {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--gray);
+        }
+
+        .no-conversation i {
+            font-size: 4rem;
+            margin-bottom: 24px;
+            opacity: 0.5;
+        }
+
+        .no-conversation h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .no-conversation p {
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .empty-conversations {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-conversations i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-conversations h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        /* New Message Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 24px;
+            border-radius: 16px 16px 0 0;
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .btn-cancel {
+            background: #f3f4f6;
+            color: var(--dark);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-send {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-send:hover:not(:disabled) {
+            background: var(--secondary);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Auto-Message Banner */
+        .auto-message-banner {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(72, 149, 239, 0.1));
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 16px;
+            animation: slideDown 0.4s ease;
+        }
+
+        .auto-message-banner.show {
+            display: flex;
+        }
+
+        .auto-message-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .auto-message-content {
+            flex: 1;
+        }
+
+        .auto-message-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .auto-message-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            color: var(--gray);
+        }
+
+        .loading i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+            margin-right: 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 20px;
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.warning {
+            background: var(--warning);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .profile-nav {
+                flex-wrap: wrap;
+            }
+
+            .profile-nav a,
+            .logout-btn {
+                flex: 1 0 50%;
+                min-width: 120px;
+                font-size: 0.9rem;
+                padding: 12px 16px;
+            }
+
+            .message-container {
+                flex-direction: column;
+                height: auto;
+                min-height: 500px;
+            }
+
+            .conversation-list {
+                width: 100%;
+                max-height: 300px;
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .chat-header {
+                padding: 16px 20px;
+            }
+
+            .chat-header-info {
+                gap: 12px;
+            }
+
+            .chat-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .chat-messages {
+                padding: 16px 20px;
+                min-height: 200px;
+            }
+
+            .message {
+                max-width: 85%;
+            }
+
+            .chat-input {
+                padding: 16px 20px;
+            }
+
+            .chat-actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-handshake"></i>
+                        JOB-MATCHING
+                    </div>
+                    <p class="subtitle">Connect & Communicate</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="profile-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+                <!-- Navigation will be populated by JavaScript -->
+            </nav>
+
+            <!-- Message Container -->
+            <div class="message-container">
+                <!-- Conversation List -->
+                <div class="conversation-list">
+                    <div class="conversation-header">
+                        <h2 class="conversation-title">
+                            <i class="fas fa-comments"></i>
+                            Messages
+                        </h2>
+                        <button class="new-message-btn" id="newMessageBtn">
+                            <i class="fas fa-plus"></i>
+                            New Message
+                        </button>
+                        <div class="conversation-search">
+                            <i class="fas fa-search search-icon"></i>
+                            <input 
+                                type="text" 
+                                class="search-input" 
+                                id="conversationSearch"
+                                placeholder="Search conversations..."
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- Auto Message Banner -->
+                    <div class="auto-message-banner" id="autoMessageBanner">
+                        <div class="auto-message-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <div class="auto-message-content">
+                            <div class="auto-message-title">Starting New Conversation</div>
+                            <div class="auto-message-text">Creating conversation with applicant automatically...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="conversations-container" id="conversationList">
+                        <div class="loading">
+                            <i class="fas fa-spinner"></i>
+                            <span>Loading conversations...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Area -->
+                <div class="chat-area">
+                    <div class="chat-header" id="chatHeader" style="display: none;">
+                        <div class="chat-header-info">
+                            <div class="chat-avatar" id="chatAvatar">U</div>
+                            <div class="chat-details">
+                                <h3 id="chatName">Select a conversation</h3>
+                                <div class="chat-job" id="chatJob"></div>
+                                <div class="chat-status">
+                                    <span class="online-indicator"></span>
+                                    <span>Online</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="chat-action-btn" title="Archive Conversation" onclick="messageManager.archiveConversation()">
+                                <i class="fas fa-archive"></i>
+                            </button>
+                            <button class="chat-action-btn" title="Block User" onclick="messageManager.blockUser()">
+                                <i class="fas fa-user-slash"></i>
+                            </button>
+                            <button class="chat-action-btn" title="More Options">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="no-conversation">
+                            <i class="fas fa-comment-dots"></i>
+                            <h3>Select a conversation</h3>
+                            <p>Choose a conversation from the sidebar to start messaging, or create a new conversation</p>
+                        </div>
+                    </div>
+                    
+                    <div class="typing-indicator" id="typingIndicator">
+                        <span>Someone is typing</span>
+                        <div class="typing-dots">
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input" id="chatInput" style="display: none;">
+                        <div class="input-container">
+                            <button class="attachment-btn" title="Attach File">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <textarea 
+                                class="message-input" 
+                                id="messageInput"
+                                placeholder="Type your message..."
+                                rows="1"
+                            ></textarea>
+                            <div class="input-actions">
+                                <button class="send-btn" id="sendButton" title="Send Message" disabled>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Message Modal -->
+    <div class="modal" id="newMessageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">New Message</h2>
+                <button class="modal-close" id="closeNewMessageModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="newMessageForm">
+                    <div class="form-group">
+                        <label class="form-label" for="recipientSelect">To:</label>
+                        <select class="form-select" id="recipientSelect" required>
+                            <option value="">Select recipient...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="messageSubject">Subject:</label>
+                        <input type="text" class="form-input" id="messageSubject" placeholder="Enter message subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="messageContent">Message:</label>
+                        <textarea class="form-textarea" id="messageContent" placeholder="Type your message here..." required rows="6"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="cancelNewMessage">Cancel</button>
+                        <button type="submit" class="btn-send" id="sendNewMessage">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Send Message</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert"></div>
+
+    <script>
+        class MessageManager {
+            constructor() {
+                this.currentUser = null;
+                this.conversations = [];
+                this.activeConversation = null;
+                this.isLoading = false;
+                this.messageRefreshInterval = null;
+                this.typingTimeout = null;
+                this.filteredConversations = [];
+                this.pendingMessageIntent = null;
+                
+                this.init();
+            }
+
+            async init() {
+                try {
+                    await this.loadUserData();
+                    this.setupNavigation();
+                    this.setupEventListeners();
+                    await this.checkMessageIntent(); // NEW: Check for message intent first
+                    await this.loadConversations();
+                    this.renderConversations();
+                    this.startMessageRefresh();
+                    this.loadRecipients();
+                } catch (error) {
+                    console.error('Failed to initialize message manager:', error);
+                    this.showToast('Failed to load messages', 'error');
+                }
+            }
+
+            // NEW METHOD: Check for message intent from application management
+            async checkMessageIntent() {
+                try {
+                    const messageIntent = localStorage.getItem('messageIntent');
+                    if (messageIntent) {
+                        this.pendingMessageIntent = JSON.parse(messageIntent);
+                        localStorage.removeItem('messageIntent'); // Clean up
+                        
+                        // Show banner to indicate automatic conversation creation
+                        const banner = document.getElementById('autoMessageBanner');
+                        const bannerText = document.querySelector('.auto-message-text');
+                        
+                        if (this.pendingMessageIntent.type === 'worker_to_employer_message') {
+                            bannerText.textContent = `Starting conversation with ${this.pendingMessageIntent.recipientName} about ${this.pendingMessageIntent.jobTitle}`;
+                        } else {
+                            bannerText.textContent = `Starting conversation with ${this.pendingMessageIntent.recipientName} about ${this.pendingMessageIntent.jobTitle}`;
+                        }
+                        
+                        banner.classList.add('show');
+                        
+                        // Hide banner after 3 seconds
+                        setTimeout(() => {
+                            banner.classList.remove('show');
+                        }, 3000);
+                        
+                        console.log('Message intent found:', this.pendingMessageIntent);
+                    }
+                } catch (error) {
+                    console.error('Error processing message intent:', error);
+                }
+            }
+
+            // MODIFIED METHOD: Handle pending message intent
+            async loadConversations() {
+                try {
+                    this.conversations = JSON.parse(localStorage.getItem('conversations') || '[]');
+                    
+                    // Filter conversations for current user
+                    this.conversations = this.conversations.filter(conv => 
+                        conv.participantIds.includes(this.currentUser.id)
+                    );
+                    
+                    // Handle pending message intent
+                    if (this.pendingMessageIntent) {
+                        await this.handleMessageIntent();
+                    }
+                    
+                    // Add sample conversations if none exist
+                    if (this.conversations.length === 0 && !this.pendingMessageIntent) {
+                        this.addSampleConversations();
+                    }
+                    
+                    this.filteredConversations = [...this.conversations];
+                    
+                } catch (error) {
+                    console.error('Failed to load conversations:', error);
+                    this.conversations = [];
+                    this.filteredConversations = [];
+                }
+            }
+
+            // NEW METHOD: Handle message intent and create/open conversation
+            async handleMessageIntent() {
+                if (!this.pendingMessageIntent) return;
+
+                const intent = this.pendingMessageIntent;
+                
+                // Check if conversation already exists
+                let existingConversation = this.conversations.find(conv => 
+                    conv.participantIds.includes(this.currentUser.id) && 
+                    conv.participantIds.includes(intent.recipientId) &&
+                    (conv.jobId === intent.jobId || conv.applicationId === intent.applicationId)
+                );
+
+                if (existingConversation) {
+                    // Open existing conversation
+                    setTimeout(() => {
+                        this.activeConversation = existingConversation;
+                        this.renderConversations();
+                        this.renderChatArea();
+                        this.renderMessages();
+                        document.getElementById('chatHeader').style.display = 'flex';
+                        document.getElementById('chatInput').style.display = 'block';
+                        this.showToast('Conversation opened', 'success');
+                    }, 1000);
+                } else {
+                    // Create new conversation with initial message prompt
+                    setTimeout(() => {
+                        this.createConversationFromIntent(intent);
+                    }, 1000);
+                }
+
+                // Clear the intent
+                this.pendingMessageIntent = null;
+            }
+
+            // NEW METHOD: Create conversation from message intent
+            async createConversationFromIntent(intent) {
+                try {
+                    const now = new Date();
+                    const timestamp = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+                    const newConversation = {
+                        id: `conv_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                        participantIds: [this.currentUser.id, intent.recipientId],
+                        participantNames: {
+                            [this.currentUser.id]: this.currentUser.name || this.currentUser.companyName || 'User',
+                            [intent.recipientId]: intent.recipientName
+                        },
+                        subject: intent.subject,
+                        messages: [], // Start with no messages, let user compose
+                        lastMessage: '',
+                        lastMessageTime: timestamp,
+                        createdAt: now.toISOString(),
+                        updatedAt: now.toISOString(),
+                        jobId: intent.jobId,
+                        jobTitle: intent.jobTitle,
+                        applicationId: intent.applicationId,
+                        unreadCount: 0
+                    };
+
+                    // Add to conversations
+                    this.conversations.unshift(newConversation);
+                    this.filteredConversations = [...this.conversations];
+                    this.saveConversations();
+
+                    // Select the new conversation
+                    this.activeConversation = newConversation;
+                    this.renderConversations();
+                    this.renderChatArea();
+                    this.renderMessages();
+                    
+                    // Show chat interface
+                    document.getElementById('chatHeader').style.display = 'flex';
+                    document.getElementById('chatInput').style.display = 'block';
+                    
+                    // Pre-fill message input with appropriate text based on user role
+                    const messageInput = document.getElementById('messageInput');
+                    let suggestedMessage = '';
+                    
+                    if (intent.type === 'worker_to_employer_message') {
+                        // Worker messaging employer
+                        suggestedMessage = `Hi ${intent.recipientName}, I wanted to follow up on my application for ${intent.jobTitle}. `;
+                    } else {
+                        // Employer messaging worker (existing functionality)
+                        suggestedMessage = `Hi ${intent.recipientName}, I wanted to discuss your application for ${intent.jobTitle}. `;
+                    }
+                    
+                    messageInput.value = suggestedMessage;
+                    messageInput.focus();
+                    messageInput.setSelectionRange(messageInput.value.length, messageInput.value.length);
+                    
+                    // Enable send button
+                    document.getElementById('sendButton').disabled = false;
+
+                    this.showToast(`Conversation created with ${intent.recipientName}`, 'success');
+
+                } catch (error) {
+                    console.error('Failed to create conversation from intent:', error);
+                    this.showToast('Failed to create conversation', 'error');
+                }
+            }
+
+            async loadUserData() {
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                
+                if (!this.currentUser) {
+                    alert('Please log in to access messages');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                // Initialize conversations if not exists
+                if (!localStorage.getItem('conversations')) {
+                    localStorage.setItem('conversations', JSON.stringify([]));
+                }
+            }
+
+            setupNavigation() {
+                const nav = document.getElementById('mainNav');
+                const currentPath = window.location.pathname.split('/').pop();
+
+                if (this.currentUser.role === 'employer') {
+                    nav.innerHTML = `
+                        <a href="employer_profile.html" ${currentPath === 'employer_profile.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-building"></i></span>
+                            <span>Company Profile</span>
+                        </a>
+                        <a href="jobPosting.html" ${currentPath === 'jobPosting.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-plus-circle"></i></span>
+                            <span>Post Jobs</span>
+                        </a>
+                        <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-comments"></i></span>
+                            <span>Messages</span>
+                        </a>
+                        <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-credit-card"></i></span>
+                            <span>Payment</span>
+                        </a>
+                        <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-gavel"></i></span>
+                            <span>Rules</span>
+                        </a>
+                        <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-star"></i></span>
+                            <span>Ratings</span>
+                        </a>
+                        <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-users"></i></span>
+                            <span>Community</span>
+                        </a>
+                        <a href="manage.html" ${currentPath === 'manage.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-cogs"></i></span>
+                            <span>Applications</span>
+                        </a>
+                    `;
+                } else {
+                    nav.innerHTML = `
+                        <a href="worker_profile.html" ${currentPath === 'worker_profile.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-user"></i></span>
+                            <span>About Me</span>
+                        </a>
+                        <a href="jobSearch.html" ${currentPath === 'jobSearch.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-search"></i></span>
+                            <span>Job Search</span>
+                        </a>
+                        <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-comments"></i></span>
+                            <span>Messages</span>
+                        </a>
+                        <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-credit-card"></i></span>
+                            <span>Payment</span>
+                        </a>
+                        <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-gavel"></i></span>
+                            <span>Rules</span>
+                        </a>
+                        <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-star"></i></span>
+                            <span>Ratings</span>
+                        </a>
+                        <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-users"></i></span>
+                            <span>Community</span>
+                        </a>
+                        <a href="workerVerification.html" ${currentPath === 'workerVerification.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-shield-alt"></i></span>
+                            <span>Verification</span>
+                        </a>
+                    `;
+                }
+
+                // Add logout button
+                const logoutBtn = document.createElement('button');
+                logoutBtn.className = 'logout-btn';
+                logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i><span>Logout</span>';
+                logoutBtn.onclick = () => this.logout();
+                nav.appendChild(logoutBtn);
+            }
+
+            setupEventListeners() {
+                // New message functionality
+                document.getElementById('newMessageBtn').addEventListener('click', () => this.openNewMessageModal());
+                document.getElementById('closeNewMessageModal').addEventListener('click', () => this.closeNewMessageModal());
+                document.getElementById('cancelNewMessage').addEventListener('click', () => this.closeNewMessageModal());
+                document.getElementById('newMessageForm').addEventListener('submit', (e) => this.sendNewMessage(e));
+
+                // Search functionality
+                document.getElementById('conversationSearch').addEventListener('input', (e) => this.searchConversations(e.target.value));
+
+                // Message input
+                const messageInput = document.getElementById('messageInput');
+                const sendButton = document.getElementById('sendButton');
+
+                messageInput.addEventListener('input', () => {
+                    const hasContent = messageInput.value.trim().length > 0;
+                    sendButton.disabled = !hasContent;
+                    
+                    // Auto-expand textarea
+                    messageInput.style.height = 'auto';
+                    messageInput.style.height = Math.min(messageInput.scrollHeight, 120) + 'px';
+                    
+                    // Show typing indicator
+                    this.showTypingIndicator();
+                });
+
+                messageInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        if (!sendButton.disabled) {
+                            this.sendMessage();
+                        }
+                    }
+                });
+
+                sendButton.addEventListener('click', () => this.sendMessage());
+
+                // Modal functionality
+                document.getElementById('newMessageModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'newMessageModal') {
+                        this.closeNewMessageModal();
+                    }
+                });
+            }
+
+            addSampleConversations() {
+                if (this.currentUser.role === 'worker') {
+                    const sampleConversations = [
+                        {
+                            id: `conv_${Date.now()}_1`,
+                            participantIds: [this.currentUser.id, 'emp_sample_1'],
+                            participantNames: {
+                                [this.currentUser.id]: this.currentUser.name || 'Worker',
+                                'emp_sample_1': 'TechCorp Solutions'
+                            },
+                            subject: 'Job Application Follow-up',
+                            messages: [
+                                {
+                                    id: `msg_${Date.now()}_1`,
+                                    senderId: 'emp_sample_1',
+                                    senderName: 'TechCorp Solutions',
+                                    content: 'Hi! We received your application for the Software Engineer position. We\'d like to schedule an interview.',
+                                    timestamp: new Date(Date.now() - 3600000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                                    date: new Date(Date.now() - 3600000).toISOString(),
+                                    read: false
+                                }
+                            ],
+                            lastMessage: 'Hi! We received your application for the Software Engineer position. We\'d like to schedule an interview.',
+                            lastMessageTime: new Date(Date.now() - 3600000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                            createdAt: new Date(Date.now() - 86400000).toISOString(),
+                            updatedAt: new Date(Date.now() - 3600000).toISOString(),
+                            jobId: 'job_sample_1',
+                            jobTitle: 'Software Engineer',
+                            unreadCount: 1
+                        }
+                    ];
+                    
+                    this.conversations = sampleConversations;
+                    this.filteredConversations = [...this.conversations];
+                    
+                    // Save to localStorage
+                    const allConversations = JSON.parse(localStorage.getItem('conversations') || '[]');
+                    allConversations.push(...sampleConversations);
+                    localStorage.setItem('conversations', JSON.stringify(allConversations));
+                }
+            }
+
+            loadRecipients() {
+                const recipientSelect = document.getElementById('recipientSelect');
+                const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '{}');
+                
+                // Clear existing options
+                recipientSelect.innerHTML = '<option value="">Select recipient...</option>';
+                
+                // Add users of opposite role
+                const targetRole = this.currentUser.role === 'worker' ? 'employer' : 'worker';
+                
+                Object.values(registeredUsers).forEach(user => {
+                    if (user.role === targetRole && user.id !== this.currentUser.id) {
+                        const option = document.createElement('option');
+                        option.value = user.id;
+                        option.textContent = user.name || user.email;
+                        recipientSelect.appendChild(option);
+                    }
+                });
+            }
+
+            searchConversations(query) {
+                if (!query.trim()) {
+                    this.filteredConversations = [...this.conversations];
+                } else {
+                    query = query.toLowerCase();
+                    this.filteredConversations = this.conversations.filter(conv => {
+                        const otherParticipantName = this.getOtherParticipantName(conv).toLowerCase();
+                        const subject = conv.subject?.toLowerCase() || '';
+                        const lastMessage = conv.lastMessage?.toLowerCase() || '';
+                        
+                        return otherParticipantName.includes(query) || 
+                               subject.includes(query) || 
+                               lastMessage.includes(query);
+                    });
+                }
+                
+                this.renderConversations();
+            }
+
+            renderConversations() {
+                const container = document.getElementById('conversationList');
+                
+                if (this.filteredConversations.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-conversations">
+                            <i class="fas fa-comments"></i>
+                            <h3>No conversations</h3>
+                            <p>Start a new conversation or check back later</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Sort conversations by last message time
+                const sortedConversations = this.filteredConversations.sort((a, b) => 
+                    new Date(b.updatedAt) - new Date(a.updatedAt)
+                );
+
+                container.innerHTML = sortedConversations.map(conv => this.renderConversationCard(conv)).join('');
+            }
+
+            renderConversationCard(conversation) {
+                const otherParticipantName = this.getOtherParticipantName(conversation);
+                const initials = otherParticipantName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                const isActive = this.activeConversation && this.activeConversation.id === conversation.id;
+                const unreadCount = conversation.unreadCount || 0;
+                
+                return `
+                    <div class="conversation-card ${isActive ? 'active' : ''}" 
+                         onclick="messageManager.selectConversation('${conversation.id}')"
+                         data-conversation-id="${conversation.id}">
+                        <div class="conversation-avatar">${initials}</div>
+                        <div class="conversation-info">
+                            <div class="conversation-name">${this.escapeHtml(otherParticipantName)}</div>
+                            ${conversation.jobTitle ? `<div class="conversation-job">${this.escapeHtml(conversation.jobTitle)}</div>` : ''}
+                            <div class="conversation-preview">${this.escapeHtml(conversation.lastMessage || 'No messages yet')}</div>
+                        </div>
+                        <div class="conversation-meta">
+                            <div class="conversation-time">${conversation.lastMessageTime || ''}</div>
+                            ${unreadCount > 0 ? `<div class="unread-badge">${unreadCount}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            selectConversation(conversationId) {
+                this.activeConversation = this.conversations.find(conv => conv.id === conversationId);
+                
+                if (!this.activeConversation) return;
+
+                // Mark messages as read
+                this.markConversationAsRead(conversationId);
+                
+                // Update UI
+                this.renderConversations();
+                this.renderChatArea();
+                this.renderMessages();
+                
+                // Show chat header and input
+                document.getElementById('chatHeader').style.display = 'flex';
+                document.getElementById('chatInput').style.display = 'block';
+            }
+
+            renderChatArea() {
+                if (!this.activeConversation) return;
+
+                const otherParticipantName = this.getOtherParticipantName(this.activeConversation);
+                const initials = otherParticipantName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+                document.getElementById('chatName').textContent = otherParticipantName;
+                document.getElementById('chatJob').textContent = this.activeConversation.jobTitle || this.activeConversation.subject || '';
+                document.getElementById('chatAvatar').textContent = initials;
+            }
+
+            renderMessages() {
+                const messagesContainer = document.getElementById('chatMessages');
+                
+                if (!this.activeConversation || !this.activeConversation.messages || this.activeConversation.messages.length === 0) {
+                    messagesContainer.innerHTML = `
+                        <div class="no-conversation">
+                            <i class="fas fa-comment-dots"></i>
+                            <h3>Start the conversation</h3>
+                            <p>Send a message to begin your conversation</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                messagesContainer.innerHTML = this.activeConversation.messages.map(message => 
+                    this.renderMessage(message)
+                ).join('');
+
+                // Scroll to bottom
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+
+            renderMessage(message) {
+                const isSent = message.senderId === this.currentUser.id;
+                const messageClass = isSent ? 'sent' : 'received';
+                
+                return `
+                    <div class="message ${messageClass}">
+                        <div class="message-content">${this.escapeHtml(message.content)}</div>
+                        <div class="message-time">${message.timestamp}</div>
+                        ${isSent ? '<div class="message-status"><i class="fas fa-check"></i> Delivered</div>' : ''}
+                    </div>
+                `;
+            }
+
+            sendMessage() {
+                const messageInput = document.getElementById('messageInput');
+                const content = messageInput.value.trim();
+                
+                if (!content || !this.activeConversation) return;
+
+                const now = new Date();
+                const newMessage = {
+                    id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                    senderId: this.currentUser.id,
+                    senderName: this.currentUser.name || this.currentUser.companyName || 'User',
+                    content: content,
+                    timestamp: now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                    date: now.toISOString(),
+                    read: false
+                };
+
+                // Add message to conversation
+                if (!this.activeConversation.messages) {
+                    this.activeConversation.messages = [];
+                }
+                this.activeConversation.messages.push(newMessage);
+                
+                // Update conversation metadata
+                this.activeConversation.lastMessage = content;
+                this.activeConversation.lastMessageTime = newMessage.timestamp;
+                this.activeConversation.updatedAt = now.toISOString();
+
+                // Save to localStorage
+                this.saveConversations();
+
+                // Clear input and re-render
+                messageInput.value = '';
+                messageInput.style.height = 'auto';
+                document.getElementById('sendButton').disabled = true;
+                
+                this.renderMessages();
+                this.renderConversations();
+                
+                this.showToast('Message sent', 'success');
+            }
+
+            openNewMessageModal() {
+                document.getElementById('newMessageModal').classList.add('show');
+                this.loadRecipients();
+            }
+
+            closeNewMessageModal() {
+                document.getElementById('newMessageModal').classList.remove('show');
+                document.getElementById('newMessageForm').reset();
+            }
+
+            async sendNewMessage(e) {
+                e.preventDefault();
+                
+                const recipientId = document.getElementById('recipientSelect').value;
+                const subject = document.getElementById('messageSubject').value.trim();
+                const content = document.getElementById('messageContent').value.trim();
+                
+                if (!recipientId || !subject || !content) {
+                    this.showToast('Please fill all fields', 'error');
+                    return;
+                }
+
+                const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '{}');
+                const recipient = Object.values(registeredUsers).find(user => user.id === recipientId);
+                
+                if (!recipient) {
+                    this.showToast('Recipient not found', 'error');
+                    return;
+                }
+
+                const now = new Date();
+                const newMessage = {
+                    id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                    senderId: this.currentUser.id,
+                    senderName: this.currentUser.name || this.currentUser.companyName || 'User',
+                    content: content,
+                    timestamp: now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                    date: now.toISOString(),
+                    read: false
+                };
+
+                // Create new conversation
+                const newConversation = {
+                    id: `conv_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                    participantIds: [this.currentUser.id, recipientId],
+                    participantNames: {
+                        [this.currentUser.id]: this.currentUser.name || this.currentUser.companyName || 'User',
+                        [recipientId]: recipient.name || recipient.companyName || 'User'
+                    },
+                    subject: subject,
+                    messages: [newMessage],
+                    lastMessage: content,
+                    lastMessageTime: newMessage.timestamp,
+                    createdAt: now.toISOString(),
+                    updatedAt: now.toISOString(),
+                    unreadCount: 0
+                };
+
+                // Add to conversations
+                this.conversations.unshift(newConversation);
+                this.filteredConversations = [...this.conversations];
+                
+                // Save to localStorage
+                this.saveConversations();
+                
+                // Close modal and update UI
+                this.closeNewMessageModal();
+                this.renderConversations();
+                this.selectConversation(newConversation.id);
+                
+                this.showToast('Message sent successfully', 'success');
+            }
+
+            markConversationAsRead(conversationId) {
+                const conversation = this.conversations.find(conv => conv.id === conversationId);
+                if (conversation) {
+                    conversation.unreadCount = 0;
+                    if (conversation.messages) {
+                        conversation.messages.forEach(message => {
+                            if (message.senderId !== this.currentUser.id) {
+                                message.read = true;
+                            }
+                        });
+                    }
+                    this.saveConversations();
+                }
+            }
+
+            archiveConversation() {
+                if (!this.activeConversation) return;
+                
+                if (confirm('Archive this conversation?')) {
+                    this.activeConversation.archived = true;
+                    this.saveConversations();
+                    this.loadConversations();
+                    this.renderConversations();
+                    
+                    // Clear chat area
+                    document.getElementById('chatHeader').style.display = 'none';
+                    document.getElementById('chatInput').style.display = 'none';
+                    document.getElementById('chatMessages').innerHTML = `
+                        <div class="no-conversation">
+                            <i class="fas fa-comment-dots"></i>
+                            <h3>Select a conversation</h3>
+                            <p>Choose a conversation from the sidebar to start messaging</p>
+                        </div>
+                    `;
+                    
+                    this.activeConversation = null;
+                    this.showToast('Conversation archived', 'success');
+                }
+            }
+
+            blockUser() {
+                if (!this.activeConversation) return;
+                
+                const otherParticipantName = this.getOtherParticipantName(this.activeConversation);
+                
+                if (confirm(`Block ${otherParticipantName}? This will prevent them from sending you messages.`)) {
+                    // In a real app, this would update the backend
+                    this.showToast(`${otherParticipantName} has been blocked`, 'warning');
+                }
+            }
+
+            showTypingIndicator() {
+                clearTimeout(this.typingTimeout);
+                
+                this.typingTimeout = setTimeout(() => {
+                    // Hide typing indicator after 3 seconds of inactivity
+                }, 3000);
+            }
+
+            getOtherParticipantName(conversation) {
+                const otherParticipantId = conversation.participantIds.find(id => id !== this.currentUser.id);
+                return conversation.participantNames[otherParticipantId] || 'Unknown User';
+            }
+
+            saveConversations() {
+                try {
+                    // Get all conversations from localStorage
+                    const allConversations = JSON.parse(localStorage.getItem('conversations') || '[]');
+                    
+                    // Update or add current user's conversations
+                    this.conversations.forEach(conv => {
+                        const existingIndex = allConversations.findIndex(c => c.id === conv.id);
+                        if (existingIndex !== -1) {
+                            allConversations[existingIndex] = conv;
+                        } else {
+                            allConversations.push(conv);
+                        }
+                    });
+                    
+                    localStorage.setItem('conversations', JSON.stringify(allConversations));
+                } catch (error) {
+                    console.error('Failed to save conversations:', error);
+                }
+            }
+
+            startMessageRefresh() {
+                // Refresh conversations every 30 seconds
+                this.messageRefreshInterval = setInterval(async () => {
+                    await this.loadConversations();
+                    this.renderConversations();
+                    if (this.activeConversation) {
+                        // Update active conversation
+                        const updatedConversation = this.conversations.find(conv => conv.id === this.activeConversation.id);
+                        if (updatedConversation && updatedConversation.messages.length !== this.activeConversation.messages.length) {
+                            this.activeConversation = updatedConversation;
+                            this.renderMessages();
+                        }
+                    }
+                }, 30000);
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.className = `toast show ${type}`;
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+
+                setTimeout(() => {
+                    toast.className = 'toast';
+                }, 3300);
+            }
+
+            logout() {
+                clearInterval(this.messageRefreshInterval);
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+
+        // Global variable for onclick handlers
+        let messageManager;
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            messageManager = new MessageManager();
+            
+            // Make available globally for onclick handlers
+            window.messageManager = messageManager;
+        });
+    </script>
+</body>
+</html>

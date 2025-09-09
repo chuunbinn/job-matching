@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-MATCHING | Rules & Guidelines</title>
+    <meta name="description" content="Platform rules, guidelines, and terms of service">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #f8961e;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --gray: #adb5bd;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,80 0,100"/></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .profile-nav {
+            display: flex;
+            background: var(--dark);
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--dark);
+        }
+
+        /* Custom scrollbar for webkit browsers */
+        .profile-nav::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .profile-nav::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .profile-nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 20px;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+
+        .profile-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nav a.active {
+            background: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        .profile-nav a .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 140px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .page-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Quick Navigation */
+        .quick-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .nav-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .nav-card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .nav-card-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Rules Section */
+        .rules-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 24px 32px;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            font-size: 1.4rem;
+        }
+
+        .section-body {
+            padding: 32px;
+        }
+
+        .rules-list {
+            list-style: none;
+            counter-reset: rule-counter;
+        }
+
+        .rule-item {
+            counter-increment: rule-counter;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        .rule-item::before {
+            content: counter(rule-counter);
+            position: absolute;
+            left: -2px;
+            top: -2px;
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .rule-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            margin-left: 20px;
+        }
+
+        .rule-description {
+            color: #4b5563;
+            margin-left: 20px;
+            line-height: 1.6;
+        }
+
+        .rule-highlight {
+            background: rgba(67, 97, 238, 0.1);
+            border-left-color: var(--warning);
+        }
+
+        .rule-highlight::before {
+            background: var(--warning);
+        }
+
+        /* Important Notice */
+        .important-notice {
+            background: linear-gradient(135deg, rgba(248, 150, 30, 0.1), rgba(248, 150, 30, 0.05));
+            border: 1px solid rgba(248, 150, 30, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .notice-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--warning);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .notice-content {
+            flex: 1;
+        }
+
+        .notice-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .notice-text {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .content {
+                padding: 24px 20px;
+            }
+
+            .profile-nav {
+                flex-wrap: wrap;
+            }
+
+            .profile-nav a,
+            .logout-btn {
+                flex: 1 0 50%;
+                min-width: 120px;
+                font-size: 0.9rem;
+                padding: 12px 16px;
+            }
+
+            .quick-nav {
+                grid-template-columns: 1fr;
+            }
+
+            .section-body {
+                padding: 24px 20px;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .rule-item {
+                padding: 16px;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .important-notice {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="logo">🤝 JOB-MATCHING</div>
+                    <p class="subtitle">Platform Rules & Guidelines</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="profile-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+                <!-- Navigation will be populated by JavaScript -->
+            </nav>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">
+                        <span>📋</span>
+                        Rules & Guidelines
+                    </h1>
+                    <p class="page-description">Important rules, guidelines, and policies to ensure a safe and professional environment for everyone</p>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="quick-nav">
+                    <a href="#general-rules" class="nav-card">
+                        <div class="nav-card-icon">📖</div>
+                        <div class="nav-card-title">General Rules</div>
+                        <div class="nav-card-description">Basic platform rules and community guidelines</div>
+                    </a>
+                    
+                    <a href="#worker-guidelines" class="nav-card">
+                        <div class="nav-card-icon">👤</div>
+                        <div class="nav-card-title">Worker Guidelines</div>
+                        <div class="nav-card-description">Rules and best practices for job seekers</div>
+                    </a>
+                    
+                    <a href="#employer-guidelines" class="nav-card">
+                        <div class="nav-card-icon">🏢</div>
+                        <div class="nav-card-title">Employer Guidelines</div>
+                        <div class="nav-card-description">Rules and requirements for employers</div>
+                    </a>
+                    
+                    <a href="#safety-security" class="nav-card">
+                        <div class="nav-card-icon">🛡️</div>
+                        <div class="nav-card-title">Safety & Security</div>
+                        <div class="nav-card-description">Important safety and security guidelines</div>
+                    </a>
+                </div>
+
+                <!-- General Rules Section -->
+                <div class="rules-section" id="general-rules">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">📖</span>
+                            General Platform Rules
+                        </h2>
+                    </div>
+                    <div class="section-body">
+                        <ul class="rules-list">
+                            <li class="rule-item">
+                                <div class="rule-title">Respectful Communication</div>
+                                <div class="rule-description">All users must communicate respectfully and professionally. Harassment, discrimination, or abusive language will not be tolerated.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Accurate Information</div>
+                                <div class="rule-description">Provide truthful and accurate information in your profile, job postings, and applications. Misrepresentation may result in account suspension.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">No Spam or Fraud</div>
+                                <div class="rule-description">Spam, fraudulent activities, or attempts to scam other users are strictly prohibited and will result in immediate account termination.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Privacy Protection</div>
+                                <div class="rule-description">Respect others' privacy and do not share personal information without consent. Use the platform's messaging system for initial communications.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Platform Use Only</div>
+                                <div class="rule-description">Use the platform for its intended purpose of job matching. Commercial activities unrelated to employment are not permitted.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Worker Guidelines Section -->
+                <div class="rules-section" id="worker-guidelines">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">👤</span>
+                            Worker Guidelines
+                        </h2>
+                    </div>
+                    <div class="section-body">
+                        <ul class="rules-list">
+                            <li class="rule-item">
+                                <div class="rule-title">Complete Your Profile</div>
+                                <div class="rule-description">Maintain a complete and up-to-date profile with relevant skills, experience, and contact information to increase your visibility to employers.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Professional Applications</div>
+                                <div class="rule-description">Submit thoughtful, personalized applications for positions that match your qualifications. Avoid mass applications without customization.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Timely Responses</div>
+                                <div class="rule-description">Respond promptly to employer messages and interview invitations. If circumstances change, communicate this professionally.</div>
+                            </li>
+                            <li class="rule-item rule-highlight">
+                                <div class="rule-title">Interview Commitment</div>
+                                <div class="rule-description">Honor scheduled interviews and provide adequate notice if you need to reschedule. No-shows may affect your account standing.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Feedback and Ratings</div>
+                                <div class="rule-description">Provide honest feedback about your experience with employers to help maintain platform quality and assist other users.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Employer Guidelines Section -->
+                <div class="rules-section" id="employer-guidelines">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">🏢</span>
+                            Employer Guidelines
+                        </h2>
+                    </div>
+                    <div class="section-body">
+                        <ul class="rules-list">
+                            <li class="rule-item">
+                                <div class="rule-title">Legitimate Job Postings</div>
+                                <div class="rule-description">Post only genuine job opportunities with accurate descriptions, requirements, and compensation information.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Fair Hiring Practices</div>
+                                <div class="rule-description">Maintain non-discriminatory hiring practices and evaluate candidates based on relevant qualifications and merit.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Transparent Communication</div>
+                                <div class="rule-description">Provide clear information about the role, company, and hiring process. Communicate application status updates in a timely manner.</div>
+                            </li>
+                            <li class="rule-item rule-highlight">
+                                <div class="rule-title">Professional Interviews</div>
+                                <div class="rule-description">Conduct professional interviews and provide feedback to candidates when possible. Respect candidates' time and effort.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Company Verification</div>
+                                <div class="rule-description">Maintain accurate company information and verify your organization's legitimacy when requested by platform administrators.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Safety & Security Section -->
+                <div class="rules-section" id="safety-security">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">🛡️</span>
+                            Safety & Security
+                        </h2>
+                    </div>
+                    <div class="section-body">
+                        <ul class="rules-list">
+                            <li class="rule-item">
+                                <div class="rule-title">Secure Account Practices</div>
+                                <div class="rule-description">Use strong passwords and keep your login credentials secure. Report any suspicious account activity immediately.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Personal Information Protection</div>
+                                <div class="rule-description">Be cautious about sharing personal information. Never provide financial details, social security numbers, or other sensitive data unnecessarily.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Meeting Safety</div>
+                                <div class="rule-description">When meeting in person, choose public locations and inform someone of your plans. Trust your instincts about potentially unsafe situations.</div>
+                            </li>
+                            <li class="rule-item rule-highlight">
+                                <div class="rule-title">Report Suspicious Activity</div>
+                                <div class="rule-description">Report any suspicious users, fraudulent job postings, or concerning behavior to platform administrators immediately.</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-title">Platform Communication</div>
+                                <div class="rule-description">Use the platform's messaging system for initial communications to maintain a record and ensure safety protocols are followed.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Important Notice -->
+                <div class="important-notice">
+                    <div class="notice-icon">⚠️</div>
+                    <div class="notice-content">
+                        <div class="notice-title">Important Notice</div>
+                        <div class="notice-text">
+                            Violations of these rules may result in warnings, account suspension, or permanent banning from the platform. 
+                            We reserve the right to investigate reported violations and take appropriate action to maintain a safe and 
+                            professional environment for all users.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <div class="contact-title">
+                        <span>📞</span>
+                        Need Help or Want to Report an Issue?
+                    </div>
+                    <p>Contact our support team for assistance or to report violations of these guidelines.</p>
+                    <div class="contact-methods">
+                        <a href="mailto:support@job-matching.com" class="contact-method">
+                            <span>📧</span>
+                            <span>Email Support</span>
+                        </a>
+                        <a href="Message.html" class="contact-method">
+                            <span>💬</span>
+                            <span>In-App Support</span>
+                        </a>
+                        <a href="#" class="contact-method" onclick="rulesManager.reportIssue()">
+                            <span>🚨</span>
+                            <span>Report Issue</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class RulesManager {
+            constructor() {
+                this.currentUser = null;
+                this.init();
+            }
+
+            async init() {
+                try {
+                    await this.loadUserData();
+                    this.setupNavigation();
+                    this.setupSmoothScrolling();
+                } catch (error) {
+                    console.error('Failed to initialize rules page:', error);
+                }
+            }
+
+            async loadUserData() {
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                
+                if (!this.currentUser) {
+                    // Redirect to login if no user
+                    window.location.href = 'login.html';
+                    return;
+                }
+            }
+
+            setupNavigation() {
+                const nav = document.getElementById('mainNav');
+                const currentPath = window.location.pathname.split('/').pop();
+                const isEmployer = this.currentUser.role === 'employer';
+
+                if (isEmployer) {
+                    nav.innerHTML = `
+                        <a href="employer_profile.html" ${currentPath === 'employer_profile.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">🏢</span>
+                            <span>Company Profile</span>
+                        </a>
+                        <a href="jobPosting.html" ${currentPath === 'jobPosting.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">📝</span>
+                            <span>Post Jobs</span>
+                        </a>
+                        <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">💬</span>
+                            <span>Messages</span>
+                        </a>
+                        <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">💳</span>
+                            <span>Payment</span>
+                        </a>
+                        <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">📋</span>
+                            <span>Rules</span>
+                        </a>
+                        <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">⭐</span>
+                            <span>Ratings</span>
+                        </a>
+                        <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">👥</span>
+                            <span>Community</span>
+                        </a>
+                        <a href="workerVerification.html" ${currentPath === 'workerVerification.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">✅</span>
+                            <span>Verification</span>
+                        </a>
+                    `;
+                } else {
+                    // Worker navigation - same as worker_profile.html
+                    nav.innerHTML = `
+                        <a href="worker_profile.html" ${currentPath === 'worker_profile.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">👤</span>
+                            <span>About Me</span>
+                        </a>
+                        <a href="jobSearch.html" ${currentPath === 'jobSearch.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">🔍</span>
+                            <span>Job Search</span>
+                        </a>
+                        <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">💬</span>
+                            <span>Messages</span>
+                        </a>
+                        <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">💳</span>
+                            <span>Payment</span>
+                        </a>
+                        <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">📋</span>
+                            <span>Rules</span>
+                        </a>
+                        <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">⭐</span>
+                            <span>Ratings</span>
+                        </a>
+                        <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">👥</span>
+                            <span>Community</span>
+                        </a>
+                        <a href="workerVerification.html" ${currentPath === 'workerVerification.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon">✅</span>
+                            <span>Verification</span>
+                        </a>
+                    `;
+                }
+
+                // Add logout button
+                const logoutBtn = document.createElement('button');
+                logoutBtn.className = 'logout-btn';
+                logoutBtn.innerHTML = '<span>🚪</span><span>Logout</span>';
+                logoutBtn.onclick = () => this.logout();
+                nav.appendChild(logoutBtn);
+            }
+
+            setupSmoothScrolling() {
+                // Add smooth scrolling for internal links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+
+            reportIssue() {
+                // In a real application, this would open a proper reporting form
+                const issue = prompt('Please describe the issue you want to report:');
+                if (issue && issue.trim()) {
+                    alert('Thank you for your report. Our team will review it and take appropriate action.');
+                    
+                    // Save report to localStorage (in a real app, this would go to a server)
+                    const reports = JSON.parse(localStorage.getItem('userReports') || '[]');
+                    reports.push({
+                        id: `report_${Date.now()}`,
+                        userId: this.currentUser.id,
+                        userEmail: this.currentUser.email,
+                        issue: issue.trim(),
+                        timestamp: new Date().toISOString(),
+                        status: 'pending'
+                    });
+                    localStorage.setItem('userReports', JSON.stringify(reports));
+                }
+            }
+
+            logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+
+        // Global variable for onclick handlers
+        let rulesManager;
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            rulesManager = new RulesManager();
+            
+            // Make available globally for onclick handlers
+            window.rulesManager = rulesManager;
+        });
+    </script>
+</body>
+</html>

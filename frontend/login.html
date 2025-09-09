@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-MATCHING | Login</title>
+    <meta name="description" content="Login to your JOB-MATCHING account">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 440px;
+            padding: 48px 40px;
+            transition: transform 0.3s ease;
+        }
+        
+        .login-container:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 32px;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+        
+        .input-container {
+            position: relative;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group input.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        
+        .form-group input.success {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.3s ease;
+        }
+        
+        .password-toggle:hover {
+            color: #374151;
+        }
+        
+        .validation-icon {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .validation-icon.show {
+            opacity: 1;
+        }
+        
+        .validation-icon.success {
+            color: #10b981;
+        }
+        
+        .validation-icon.error {
+            color: #ef4444;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25);
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .login-btn .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+        
+        .login-btn.loading .loading {
+            display: inline-block;
+        }
+        
+        .login-btn.loading .btn-text {
+            opacity: 0.7;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            gap: 16px;
+        }
+        
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .links a:hover {
+            color: #764ba2;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #e5e7eb;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: white;
+            color: #374151;
+        }
+        
+        @media (max-width: 640px) {
+            .login-container {
+                padding: 32px 24px;
+                margin: 16px;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .links {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 20px;
+            border-radius: 8px;
+            color: white;
+            z-index: 1000;
+            max-width: 400px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.success { background: #28a745; }
+        .toast.error { background: #dc3545; }
+        .toast.warning { background: #ffc107; color: #000; }
+        .toast.info { background: #17a2b8; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back to Home</a>
+    
+    <div class="login-container">
+        <div class="logo">JOB-MATCHING</div>
+        <p class="subtitle">Welcome back! Please sign in to your account</p>
+        
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-container">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email"
+                        autocomplete="email"
+                        placeholder="Enter your email address"
+                        required 
+                    >
+                    <span class="validation-icon" id="emailIcon"></span>
+                </div>
+                <div class="error-message" id="emailError">
+                    <span>⚠️</span>
+                    <span class="error-text"></span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-container">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password"
+                        autocomplete="current-password"
+                        placeholder="Enter your password"
+                        required 
+                    >
+                    <button type="button" class="password-toggle" id="passwordToggle">👁️</button>
+                    <span class="validation-icon" id="passwordIcon"></span>
+                </div>
+                <div class="error-message" id="passwordError">
+                    <span>⚠️</span>
+                    <span class="error-text"></span>
+                </div>
+            </div>
+            
+            <button type="submit" class="login-btn" id="loginBtn">
+                <div class="loading"></div>
+                <span class="btn-text">Sign In</span>
+            </button>
+        </form>
+        
+        <div class="links">
+            <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+            <a href="register.html">Create Account</a>
+        </div>
+    </div>
+
+    <script>
+        class LoginManager {
+            constructor() {
+                this.apiBaseUrl = 'http://localhost:5000//api';
+                this.isLoading = false;
+                this.validationState = {};
+                
+                this.init();
+            }
+            
+            init() {
+                this.setupEventListeners();
+                this.setupFormValidation();
+                this.checkExistingSession();
+            }
+            
+            setupEventListeners() {
+                const form = document.getElementById('loginForm');
+                const passwordToggle = document.getElementById('passwordToggle');
+                const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+                
+                form.addEventListener('submit', this.handleLogin.bind(this));
+                passwordToggle.addEventListener('click', this.togglePassword.bind(this));
+                forgotPasswordLink.addEventListener('click', this.handleForgotPassword.bind(this));
+            }
+            
+            setupFormValidation() {
+                const inputs = ['email', 'password'];
+                
+                inputs.forEach(inputId => {
+                    const input = document.getElementById(inputId);
+                    if (input) {
+                        input.addEventListener('input', () => this.validateField(inputId));
+                        input.addEventListener('blur', () => this.validateField(inputId));
+                    }
+                });
+            }
+            
+            validateField(fieldId) {
+                const field = document.getElementById(fieldId);
+                const errorElement = document.getElementById(`${fieldId}Error`);
+                const iconElement = document.getElementById(`${fieldId}Icon`);
+                
+                if (!field) return true;
+                
+                const value = field.value.trim();
+                this.clearValidation(field, errorElement, iconElement);
+                
+                let isValid = true;
+                let errorMessage = '';
+                
+                if (!value) {
+                    errorMessage = `${fieldId.charAt(0).toUpperCase() + fieldId.slice(1)} is required`;
+                    isValid = false;
+                }
+                
+                if (value && fieldId === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(value)) {
+                        errorMessage = 'Please enter a valid email address';
+                        isValid = false;
+                    }
+                }
+                
+                if (value && fieldId === 'password' && value.length < 6) {
+                    errorMessage = 'Password must be at least 6 characters';
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    this.showSuccess(field, iconElement);
+                } else {
+                    this.showError(field, errorElement, iconElement, errorMessage);
+                }
+                
+                this.validationState[fieldId] = isValid;
+                return isValid;
+            }
+            
+            clearValidation(field, errorElement, iconElement) {
+                field.classList.remove('error', 'success');
+                if (errorElement) errorElement.classList.remove('show');
+                if (iconElement) iconElement.classList.remove('show', 'error', 'success');
+            }
+            
+            showError(field, errorElement, iconElement, message) {
+                field.classList.add('error');
+                if (errorElement) {
+                    errorElement.querySelector('.error-text').textContent = message;
+                    errorElement.classList.add('show');
+                }
+                if (iconElement) {
+                    iconElement.classList.add('show', 'error');
+                    iconElement.textContent = '✗';
+                }
+            }
+            
+            showSuccess(field, iconElement) {
+                field.classList.add('success');
+                if (iconElement) {
+                    iconElement.classList.add('show', 'success');
+                    iconElement.textContent = '✓';
+                }
+            }
+            
+            togglePassword() {
+                const passwordInput = document.getElementById('password');
+                const toggleBtn = document.getElementById('passwordToggle');
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    toggleBtn.textContent = '🙈';
+                } else {
+                    passwordInput.type = 'password';
+                    toggleBtn.textContent = '👁️';
+                }
+            }
+            
+            async handleLogin(e) {
+                e.preventDefault();
+                
+                if (this.isLoading) return;
+                
+                const emailValid = this.validateField('email');
+                const passwordValid = this.validateField('password');
+                
+                if (!emailValid || passwordValid === false) {
+                    this.shakeForm();
+                    return;
+                }
+                
+                const formData = new FormData(e.target);
+                const loginData = {
+                    email: formData.get('email').trim(),
+                    password: formData.get('password').trim(),
+                };
+                
+                const loginBtn = document.getElementById('loginBtn');
+                this.setLoadingState(loginBtn, true);
+                
+                try {
+                    console.log('Attempting login with:', { email: loginData.email });
+                    
+                    const response = await fetch(`${this.apiBaseUrl}/auth/login`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(loginData)
+                    });
+                    
+                    console.log('Response status:', response.status);
+                    const data = await response.json();
+                    console.log('Response data:', data);
+                    
+                    if (response.ok && data.success) {
+                        this.handleLoginSuccess(data);
+                    } else {
+                        throw new Error(data.message || 'Login failed');
+                    }
+                    
+                } catch (error) {
+                    console.error('Login error:', error);
+                    this.handleLoginError(error.message);
+                } finally {
+                    this.setLoadingState(loginBtn, false);
+                }
+            }
+            
+            handleLoginSuccess(data) {
+                console.log('Login successful:', data);
+                
+                // Store authentication data
+                localStorage.setItem('userToken', data.token);
+                localStorage.setItem('currentUser', JSON.stringify(data.user));
+                
+                if (data.refreshToken) {
+                    localStorage.setItem('refreshToken', data.refreshToken);
+                }
+                
+                // Show success message
+                this.showToast('Login successful! Redirecting...', 'success');
+                
+                // Redirect based on user role
+                setTimeout(() => {
+                    const redirectUrl = data.user.role === 'employer' 
+                        ? 'employer_profile.html' 
+                        : 'worker_profile.html';
+                    console.log('Redirecting to:', redirectUrl);
+                    window.location.href = redirectUrl;
+                }, 1500);
+            }
+            
+            handleLoginError(message) {
+                console.error('Login error:', message);
+                this.shakeForm();
+                this.showToast(message || 'Login failed. Please try again.', 'error');
+                
+                // Clear password field on error
+                const passwordField = document.getElementById('password');
+                passwordField.value = '';
+                passwordField.focus();
+                
+                // Clear validation states
+                this.clearValidation(passwordField, 
+                    document.getElementById('passwordError'), 
+                    document.getElementById('passwordIcon'));
+            }
+            
+            async handleForgotPassword(e) {
+                e.preventDefault();
+                
+                const email = prompt('Enter your email address:');
+                if (!email || !this.isValidEmail(email)) {
+                    this.showToast('Please enter a valid email address', 'error');
+                    return;
+                }
+                
+                try {
+                    const response = await fetch(`${this.apiBaseUrl}/auth/forgot-password`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        // Ask OTP & new password
+                        const otp = prompt("Enter the OTP sent to your email:");
+                        const newPassword = prompt("Enter your new password:");
+
+                        if (!otp || !newPassword) {
+                            this.showToast("OTP and new password are required", "error");
+                            return;
+                        }
+
+                        const verifyRes = await fetch(`${this.apiBaseUrl}/auth/verify-otp-forgot-password`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ email, otp, newPassword })
+                        });
+                        const verifyData = await verifyRes.json();
+
+                        if (verifyRes.ok && verifyData.success) {
+                            this.showToast("Password reset successful! Please log in.", "success");
+                        } else {
+                            this.showToast(verifyData.message || "Failed to reset password", "error");
+                        }
+                    } else {
+                        throw new Error(data.message || 'Failed to send reset email');
+                    }
+                } catch (error) {
+                    console.error('Forgot password error:', error);
+                    this.showToast(error.message || 'Failed to reset password', 'error');
+                }
+            }
+            
+            setLoadingState(button, loading) {
+                this.isLoading = loading;
+                button.disabled = loading;
+                button.classList.toggle('loading', loading);
+            }
+            
+            shakeForm() {
+                const container = document.querySelector('.login-container');
+                container.classList.add('shake');
+                setTimeout(() => {
+                    container.classList.remove('shake');
+                }, 500);
+            }
+            
+            showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = message;
+                
+                document.body.appendChild(toast);
+                
+                setTimeout(() => toast.classList.add('show'), 10);
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => {
+                        if (document.body.contains(toast)) {
+                            document.body.removeChild(toast);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+            
+            isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+            
+            checkExistingSession() {
+                const token = localStorage.getItem('userToken');
+                const user = localStorage.getItem('currentUser');
+                console.log(token, user)
+                
+                if (token && user) {
+                    try {
+                        const userData = JSON.parse(user);
+                        console.log('Existing session found for:', userData.email);
+                        const redirectUrl = userData.role === 'employer' 
+                            ? 'employer_profile.html' 
+                            : 'worker_profile.html';
+                        
+                        this.showToast('You are already logged in. Redirecting...', 'info');
+                        setTimeout(() => {
+                            window.location.href = redirectUrl;
+                        }, 1500);
+                    } catch (error) {
+                        console.error('Invalid session data, clearing:', error);
+                        // Invalid session data, clear it
+                        localStorage.removeItem('userToken');
+                        localStorage.removeItem('currentUser');
+                        localStorage.removeItem('refreshToken');
+                    }
+                }
+            }
+        }
+        
+        // Initialize login manager when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Initializing login manager...');
+            new LoginManager();
+        });
+    </script>
+</body>
+</html>

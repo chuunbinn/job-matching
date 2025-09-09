@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-MATCHING | Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #f8961e;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --gray: #adb5bd;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,80 0,100"/></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .profile-nav {
+            display: flex;
+            background: var(--dark);
+            overflow-x: auto;
+        }
+
+        .profile-nav::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .profile-nav::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .profile-nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 20px;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+
+        .profile-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nav a.active {
+            background: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        .profile-nav a .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 140px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+
+        .content-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .content-tab {
+            flex: 1;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .content-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow);
+            transform: translateY(-1px);
+        }
+
+        .content-tab:hover:not(.active) {
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Comment Form Styles */
+        .comment-form {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+        }
+
+        .form-header {
+            margin-bottom: 24px;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-description {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            min-height: 120px;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            line-height: 1.6;
+        }
+
+        .comment-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .comment-form textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .char-counter.warning {
+            color: var(--warning);
+        }
+
+        .char-counter.danger {
+            color: var(--danger);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Comments List Styles */
+        .comments-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .comments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .comments-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sort-dropdown {
+            padding: 8px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .comment {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .comment:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .comment-author-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .author-details h4 {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+
+        .comment-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .comment-date {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .role-employer {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .role-worker {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+
+        .comment-content {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #374151;
+            margin-bottom: 16px;
+            word-wrap: break-word;
+        }
+
+        .comment-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .comment-engagement {
+            display: flex;
+            gap: 16px;
+        }
+
+        .engagement-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .engagement-btn:hover {
+            background: #f3f4f6;
+            color: var(--dark);
+        }
+
+        .engagement-btn.liked {
+            color: var(--danger);
+            background: rgba(220, 53, 69, 0.1);
+            border-color: var(--danger);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .edit-btn {
+            background: rgba(23, 162, 184, 0.1);
+            color: var(--info);
+        }
+
+        .edit-btn:hover {
+            background: var(--info);
+            color: white;
+        }
+
+        .delete-btn {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .content {
+                padding: 24px 20px;
+            }
+
+            .profile-nav {
+                flex-wrap: wrap;
+            }
+
+            .profile-nav a,
+            .logout-btn {
+                flex: 1 0 50%;
+                min-width: 120px;
+                font-size: 0.9rem;
+                padding: 12px 16px;
+            }
+
+            .content-tabs {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .comments-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .comment-header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .comment-actions {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .comment-engagement {
+                width: 100%;
+                justify-content: space-around;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-handshake"></i>
+                        JOB-MATCHING
+                    </div>
+                    <p class="subtitle">Connect, Share & Grow Together</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="profile-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+                <!-- Navigation will be populated by JavaScript -->
+            </nav>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="content-tabs">
+                    <div class="content-tab active" data-tab="view">
+                        <i class="fas fa-comments"></i>
+                        <span>Community Feed</span>
+                    </div>
+                    <div class="content-tab" data-tab="post">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Share Your Thoughts</span>
+                    </div>
+                </div>
+
+                <!-- View Comments Section -->
+                <div class="content-section active" id="viewTab">
+                    <div class="comments-container">
+                        <div class="comments-header">
+                            <h2 class="comments-title">
+                                <i class="fas fa-users"></i>
+                                Community Discussions
+                            </h2>
+                            <select class="sort-dropdown" id="sortComments">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="author">By Author</option>
+                            </select>
+                        </div>
+
+                        <div class="comments-list" id="commentsList">
+                            <div class="loading">
+                                <i class="fas fa-spinner"></i>
+                                <span>Loading community posts...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post Comment Section -->
+                <div class="content-section" id="postTab">
+                    <div class="comment-form">
+                        <div class="form-header">
+                            <h2 class="form-title">
+                                <i class="fas fa-pen-fancy"></i>
+                                Share Your Experience
+                            </h2>
+                            <p class="form-description">
+                                Connect with other professionals and share your insights, experiences, or ask for advice.
+                            </p>
+                        </div>
+
+                        <form id="commentForm">
+                            <textarea 
+                                id="newComment" 
+                                placeholder="What's on your mind? Share your professional experiences, tips, or ask the community for advice..."
+                                maxlength="1000"
+                                required
+                            ></textarea>
+                            <div class="char-counter" id="charCounter">0/1000 characters</div>
+                            
+                            <button type="submit" class="btn-primary" id="postCommentBtn">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Share with Community</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class CommunityManager {
+            constructor() {
+                this.currentUser = null;
+                this.comments = [];
+                this.editingCommentId = null;
+                this.maxCommentLength = 1000;
+                
+                this.init();
+            }
+
+            async init() {
+                try {
+                    await this.loadUserData();
+                    this.setupNavigation();
+                    this.setupEventListeners();
+                    this.loadComments();
+                    this.renderComments();
+                } catch (error) {
+                    console.error('Failed to initialize community:', error);
+                    this.showToast('Failed to load community data', 'error');
+                }
+            }
+
+            async loadUserData() {
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                
+                if (!this.currentUser) {
+                    alert('Please log in to access the community');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                // Initialize community comments if not exists
+                if (!localStorage.getItem('communityComments')) {
+                    localStorage.setItem('communityComments', JSON.stringify([]));
+                }
+            }
+
+            setupNavigation() {
+                const nav = document.getElementById('mainNav');
+                const currentPath = window.location.pathname.split('/').pop();
+
+                if (this.currentUser.role === 'employer') {
+                    nav.innerHTML = `
+                        <a href="employer_profile.html" ${currentPath === 'employer_profile.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-building"></i></span>
+                            <span>Company Profile</span>
+                        </a>
+                        <a href="jobPosting.html" ${currentPath === 'jobPosting.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-plus-circle"></i></span>
+                            <span>Post Jobs</span>
+                        </a>
+                        <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-comments"></i></span>
+                            <span>Messages</span>
+                        </a>
+                        <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-credit-card"></i></span>
+                            <span>Payment</span>
+                        </a>
+                        <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-gavel"></i></span>
+                            <span>Rules</span>
+                        </a>
+                        <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-star"></i></span>
+                            <span>Ratings</span>
+                        </a>
+                        <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-users"></i></span>
+                            <span>Community</span>
+                        </a>
+                        <a href="manage.html" ${currentPath === 'manage.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-cogs"></i></span>
+                            <span>Applications</span>
+                        </a>
+                    `;
+                } else {
+                    nav.innerHTML = `
+                        <a href="worker_profile.html" ${currentPath === 'worker_profile.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-user"></i></span>
+                            <span>About Me</span>
+                        </a>
+                        <a href="jobSearch.html" ${currentPath === 'jobSearch.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-search"></i></span>
+                            <span>Job Search</span>
+                        </a>
+                        <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-comments"></i></span>
+                            <span>Messages</span>
+                        </a>
+                        <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-credit-card"></i></span>
+                            <span>Payment</span>
+                        </a>
+                        <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-gavel"></i></span>
+                            <span>Rules</span>
+                        </a>
+                        <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-star"></i></span>
+                            <span>Ratings</span>
+                        </a>
+                        <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-users"></i></span>
+                            <span>Community</span>
+                        </a>
+                        <a href="workerVerification.html" ${currentPath === 'workerVerification.html' ? 'class="active"' : ''}>
+                            <span class="nav-icon"><i class="fas fa-shield-alt"></i></span>
+                            <span>Verification</span>
+                        </a>
+                    `;
+                }
+
+                // Add logout button
+                const logoutBtn = document.createElement('button');
+                logoutBtn.className = 'logout-btn';
+                logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i><span>Logout</span>';
+                logoutBtn.onclick = () => this.logout();
+                nav.appendChild(logoutBtn);
+            }
+
+            setupEventListeners() {
+                // Tab functionality
+                document.querySelectorAll('.content-tab').forEach(tab => {
+                    tab.addEventListener('click', () => this.switchTab(tab.dataset.tab));
+                });
+
+                // Comment form
+                const commentForm = document.getElementById('commentForm');
+                const commentTextarea = document.getElementById('newComment');
+                const charCounter = document.getElementById('charCounter');
+
+                commentForm.addEventListener('submit', (e) => this.handleSubmitComment(e));
+                
+                // Character counter
+                commentTextarea.addEventListener('input', () => {
+                    const length = commentTextarea.value.length;
+                    const remaining = this.maxCommentLength - length;
+                    
+                    charCounter.textContent = `${length}/${this.maxCommentLength} characters`;
+                    
+                    if (remaining < 50) {
+                        charCounter.className = 'char-counter danger';
+                    } else if (remaining < 100) {
+                        charCounter.className = 'char-counter warning';
+                    } else {
+                        charCounter.className = 'char-counter';
+                    }
+
+                    // Enable/disable submit button
+                    const submitBtn = document.getElementById('postCommentBtn');
+                    submitBtn.disabled = length === 0 || length > this.maxCommentLength;
+                });
+
+                // Sort comments
+                document.getElementById('sortComments').addEventListener('change', () => this.renderComments());
+            }
+
+            switchTab(tabName) {
+                // Update active tab
+                document.querySelectorAll('.content-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+                // Show corresponding content
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(`${tabName}Tab`).classList.add('active');
+            }
+
+            async handleSubmitComment(e) {
+                e.preventDefault();
+                
+                const textarea = document.getElementById('newComment');
+                const content = textarea.value.trim();
+                const submitBtn = document.getElementById('postCommentBtn');
+                
+                if (!content) {
+                    this.showToast('Please enter a comment', 'error');
+                    return;
+                }
+
+                if (content.length > this.maxCommentLength) {
+                    this.showToast(`Comment too long. Maximum ${this.maxCommentLength} characters allowed.`, 'error');
+                    return;
+                }
+
+                // Show loading state
+                submitBtn.disabled = true;
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Posting...</span>';
+
+                try {
+                    // Simulate API call
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+
+                    const newComment = {
+                        id: `comment_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                        userId: this.currentUser.id,
+                        author: this.currentUser.name || 'Anonymous',
+                        authorRole: this.currentUser.role || 'user',
+                        content: content,
+                        timestamp: new Date().toISOString(),
+                        edited: false,
+                        likes: 0,
+                        likedBy: []
+                    };
+
+                    this.comments.unshift(newComment);
+                    this.saveComments();
+                    
+                    // Clear form
+                    textarea.value = '';
+                    document.getElementById('charCounter').textContent = '0/1000 characters';
+                    document.getElementById('charCounter').className = 'char-counter';
+                    
+                    // Switch to view tab and render comments
+                    this.switchTab('view');
+                    this.renderComments();
+                    
+                    this.showToast('Your post has been shared with the community!', 'success');
+                } catch (error) {
+                    console.error('Failed to post comment:', error);
+                    this.showToast('Failed to post comment. Please try again.', 'error');
+                } finally {
+                    // Restore button state
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            }
+
+            loadComments() {
+                try {
+                    this.comments = JSON.parse(localStorage.getItem('communityComments') || '[]');
+                    
+                    // Add some sample comments if none exist
+                    if (this.comments.length === 0) {
+                        this.addSampleComments();
+                    }
+                } catch (error) {
+                    console.error('Failed to load comments:', error);
+                    this.comments = [];
+                }
+            }
+
+            addSampleComments() {
+                const sampleComments = [
+                    {
+                        id: 'sample1',
+                        userId: 'sample_user_1',
+                        author: 'Sarah Johnson',
+                        authorRole: 'worker',
+                        content: 'Just landed my first job through this platform! The application process was smooth and the employer was very professional. Thank you JOB-MATCHING for connecting me with great opportunities!',
+                        timestamp: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                        edited: false,
+                        likes: 12,
+                        likedBy: []
+                    },
+                    {
+                        id: 'sample2',
+                        userId: 'sample_user_2',
+                        author: 'Tech Solutions Ltd',
+                        authorRole: 'employer',
+                        content: 'We\'ve had great success finding talented developers through this platform. The verification system gives us confidence in the candidates we hire. Highly recommended for both employers and job seekers!',
+                        timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+                        edited: false,
+                        likes: 8,
+                        likedBy: []
+                    }
+                ];
+
+                this.comments = sampleComments;
+                this.saveComments();
+            }
+
+            saveComments() {
+                try {
+                    localStorage.setItem('communityComments', JSON.stringify(this.comments));
+                } catch (error) {
+                    console.error('Failed to save comments:', error);
+                    this.showToast('Failed to save changes', 'error');
+                }
+            }
+
+            renderComments() {
+                const container = document.getElementById('commentsList');
+                const sortBy = document.getElementById('sortComments').value;
+                
+                if (this.comments.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 60px 20px; color: var(--gray);">
+                            <i class="fas fa-comments" style="font-size: 4rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <h3 style="font-size: 1.5rem; margin-bottom: 12px; color: var(--dark);">No posts yet</h3>
+                            <p>Be the first to share your experience with the community!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Sort comments
+                const sortedComments = [...this.comments];
+                switch (sortBy) {
+                    case 'newest':
+                        sortedComments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                        break;
+                    case 'oldest':
+                        sortedComments.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+                        break;
+                    case 'author':
+                        sortedComments.sort((a, b) => a.author.localeCompare(b.author));
+                        break;
+                }
+
+                container.innerHTML = sortedComments.map(comment => this.renderComment(comment)).join('');
+            }
+
+            renderComment(comment) {
+                const isCurrentUserComment = this.currentUser && comment.userId === this.currentUser.id;
+                const initials = comment.author.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                const timeAgo = this.getTimeAgo(comment.timestamp);
+                const isLiked = comment.likedBy && comment.likedBy.includes(this.currentUser.id);
+
+                return `
+                    <div class="comment" data-comment-id="${comment.id}">
+                        <div class="comment-header">
+                            <div class="comment-author-info">
+                                <div class="author-avatar">${initials}</div>
+                                <div class="author-details">
+                                    <h4>${this.escapeHtml(comment.author)}</h4>
+                                    <div class="comment-meta">
+                                        <span class="comment-date">
+                                            <i class="fas fa-clock"></i>
+                                            ${timeAgo}
+                                        </span>
+                                        <span class="role-badge role-${comment.authorRole}">
+                                            <i class="fas fa-${comment.authorRole === 'employer' ? 'building' : 'user'}"></i>
+                                            ${comment.authorRole}
+                                        </span>
+                                        ${comment.edited ? '<span class="edited-badge"><i class="fas fa-edit"></i> Edited</span>' : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comment-content">${this.escapeHtml(comment.content)}</div>
+                        
+                        <div class="comment-actions">
+                            <div class="comment-engagement">
+                                <button class="engagement-btn ${isLiked ? 'liked' : ''}" onclick="communityManager.toggleLike('${comment.id}')">
+                                    <i class="fas fa-heart"></i>
+                                    <span>${comment.likes || 0}</span>
+                                </button>
+                            </div>
+                            
+                            ${isCurrentUserComment ? `
+                                <div class="user-actions">
+                                    <button class="action-btn edit-btn" onclick="communityManager.startEdit('${comment.id}')">
+                                        <i class="fas fa-edit"></i>
+                                        Edit
+                                    </button>
+                                    <button class="action-btn delete-btn" onclick="communityManager.deleteComment('${comment.id}')">
+                                        <i class="fas fa-trash"></i>
+                                        Delete
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            toggleLike(commentId) {
+                const comment = this.comments.find(c => c.id === commentId);
+                if (!comment) return;
+
+                if (!comment.likedBy) comment.likedBy = [];
+
+                const userIndex = comment.likedBy.indexOf(this.currentUser.id);
+                if (userIndex === -1) {
+                    // Like the comment
+                    comment.likedBy.push(this.currentUser.id);
+                    comment.likes = (comment.likes || 0) + 1;
+                } else {
+                    // Unlike the comment
+                    comment.likedBy.splice(userIndex, 1);
+                    comment.likes = Math.max(0, (comment.likes || 0) - 1);
+                }
+
+                this.saveComments();
+                this.renderComments();
+            }
+
+            startEdit(commentId) {
+                // Implementation for editing comments
+                console.log('Edit comment:', commentId);
+            }
+
+            deleteComment(commentId) {
+                const comment = this.comments.find(c => c.id === commentId);
+                if (!comment || comment.userId !== this.currentUser.id) return;
+
+                if (confirm('Are you sure you want to delete this comment? This action cannot be undone.')) {
+                    try {
+                        this.comments = this.comments.filter(c => c.id !== commentId);
+                        this.saveComments();
+                        this.renderComments();
+                        
+                        this.showToast('Comment deleted successfully', 'success');
+                    } catch (error) {
+                        console.error('Failed to delete comment:', error);
+                        this.showToast('Failed to delete comment', 'error');
+                    }
+                }
+            }
+
+            getTimeAgo(timestamp) {
+                const now = new Date();
+                const time = new Date(timestamp);
+                const diffInSeconds = Math.floor((now - time) / 1000);
+
+                if (diffInSeconds < 60) {
+                    return 'Just now';
+                } else if (diffInSeconds < 3600) {
+                    const minutes = Math.floor(diffInSeconds / 60);
+                    return `${minutes} minute${minutes !== 1 ? 's' : ''} ago`;
+                } else if (diffInSeconds < 86400) {
+                    const hours = Math.floor(diffInSeconds / 3600);
+                    return `${hours} hour${hours !== 1 ? 's' : ''} ago`;
+                } else if (diffInSeconds < 604800) {
+                    const days = Math.floor(diffInSeconds / 86400);
+                    return `${days} day${days !== 1 ? 's' : ''} ago`;
+                } else {
+                    return time.toLocaleDateString();
+                }
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            showToast(message, type = 'success') {
+                // Simple toast notification
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = message;
+                toast.style.cssText = `
+                    position: fixed; top: 20px; right: 20px; z-index: 1000;
+                    padding: 16px 20px; border-radius: 8px; color: white;
+                    background: ${type === 'success' ? 'var(--success)' : 'var(--danger)'};
+                    box-shadow: var(--shadow-lg);
+                    transform: translateX(100%);
+                    transition: transform 0.3s ease;
+                `;
+                
+                document.body.appendChild(toast);
+                
+                // Show toast
+                setTimeout(() => {
+                    toast.style.transform = 'translateX(0)';
+                }, 100);
+                
+                // Hide toast
+                setTimeout(() => {
+                    toast.style.transform = 'translateX(100%)';
+                    setTimeout(() => document.body.removeChild(toast), 300);
+                }, 3000);
+            }
+
+            logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+
+        // Initialize community manager
+        let communityManager;
+        document.addEventListener('DOMContentLoaded', () => {
+            communityManager = new CommunityManager();
+            window.communityManager = communityManager;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-MATCHING | Application Status</title>
+    <meta name="description" content="Track your job application status and interview schedules">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #f8961e;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --gray: #adb5bd;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,80 0,100"/></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation with Scroll Bar */
+        .profile-nav {
+            display: flex;
+            background: var(--dark);
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--dark);
+        }
+
+        .profile-nav::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .profile-nav::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .profile-nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 20px;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+
+        .profile-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nav a.active {
+            background: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        .profile-nav a .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 140px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .page-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Statistics Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .stat-card.pending::before {
+            background: var(--warning);
+        }
+
+        .stat-card.interview::before {
+            background: var(--info);
+        }
+
+        .stat-card.hired::before {
+            background: var(--success);
+        }
+
+        .stat-card.rejected::before {
+            background: var(--danger);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .stat-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .stat-icon.pending {
+            background: rgba(248, 150, 30, 0.1);
+            color: var(--warning);
+        }
+
+        .stat-icon.interview {
+            background: rgba(23, 162, 184, 0.1);
+            color: var(--info);
+        }
+
+        .stat-icon.hired {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+
+        .stat-icon.rejected {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .stat-change {
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--gray);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clear-filters-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: all 0.3s ease;
+        }
+
+        .clear-filters-btn:hover {
+            color: var(--secondary);
+        }
+
+        .filters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .filter-select,
+        .filter-input {
+            padding: 10px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus,
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .apply-filters-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .apply-filters-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Applications Container */
+        .applications-container {
+            display: grid;
+            gap: 24px;
+        }
+
+        .application-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .application-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .application-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 24px;
+            position: relative;
+        }
+
+        .application-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .job-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .application-date {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .application-body {
+            padding: 24px;
+        }
+
+        .application-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: rgba(248, 150, 30, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(248, 150, 30, 0.3);
+        }
+
+        .status-interview {
+            background: rgba(23, 162, 184, 0.1);
+            color: var(--info);
+            border: 1px solid rgba(23, 162, 184, 0.3);
+        }
+
+        .status-hired {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .status-rejected {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .interview-details {
+            background: rgba(23, 162, 184, 0.05);
+            border: 1px solid rgba(23, 162, 184, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .interview-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            color: var(--info);
+            font-weight: 600;
+        }
+
+        .interview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .interview-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .interview-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .interview-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-view-job {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-view-job:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-message {
+            background: rgba(248, 150, 30, 0.1);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .btn-message:hover {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-withdraw {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .btn-withdraw:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-withdraw:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Empty State */
+        .no-applications {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--gray);
+        }
+
+        .no-applications i {
+            font-size: 4rem;
+            margin-bottom: 24px;
+            opacity: 0.5;
+        }
+
+        .no-applications h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .no-applications p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto 24px;
+        }
+
+        .no-applications .action-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .no-applications .action-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            color: var(--gray);
+        }
+
+        .loading i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+            margin-right: 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 20px;
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.warning {
+            background: var(--warning);
+        }
+
+        .toast.info {
+            background: var(--info);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .content {
+                padding: 24px 20px;
+            }
+
+            .profile-nav {
+                flex-wrap: wrap;
+            }
+
+            .profile-nav a,
+            .logout-btn {
+                flex: 1 0 50%;
+                min-width: 120px;
+                font-size: 0.9rem;
+                padding: 12px 16px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filters-container {
+                grid-template-columns: 1fr;
+            }
+
+            .application-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .interview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-btn {
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        /* Profile progress indicator */
+        .profile-notice {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(72, 149, 239, 0.1));
+            border: 1px solid rgba(67, 97, 238, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .profile-notice-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .profile-notice-content {
+            flex: 1;
+        }
+
+        .profile-notice-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .profile-notice-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .profile-notice-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .profile-notice-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="logo">🤝 JOB-MATCHING</div>
+                    <p class="subtitle">Track Your Application Status</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="profile-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+                <!-- Navigation will be populated by JavaScript -->
+            </nav>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">
+                        <span>📋</span>
+                        Application Status & Verification
+                    </h1>
+                    <p class="page-description">Track your job applications, interview schedules, and application status updates in real-time</p>
+                </div>
+
+                <!-- Profile Notice -->
+                <div class="profile-notice" id="profileNotice" style="display: none;">
+                    <div class="profile-notice-icon">
+                        <span>⚠️</span>
+                    </div>
+                    <div class="profile-notice-content">
+                        <div class="profile-notice-title">Complete Your Profile</div>
+                        <div class="profile-notice-text">Improve your application success rate by completing your profile with skills and experience.</div>
+                    </div>
+                    <button class="profile-notice-btn" onclick="window.location.href='worker_profile.html'">
+                        Complete Profile
+                    </button>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-container">
+                    <div class="stat-card pending">
+                        <div class="stat-header">
+                            <div class="stat-title">Pending Review</div>
+                            <div class="stat-icon pending">
+                                <span>⏳</span>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="pendingCount">0</div>
+                        <div class="stat-change" id="pendingChange">
+                            <span>⏳</span>
+                            <span>Awaiting employer review</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card interview">
+                        <div class="stat-header">
+                            <div class="stat-title">Interviews Scheduled</div>
+                            <div class="stat-icon interview">
+                                <span>📅</span>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="interviewCount">0</div>
+                        <div class="stat-change" id="interviewChange">
+                            <span>📞</span>
+                            <span>Upcoming interviews</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card hired">
+                        <div class="stat-header">
+                            <div class="stat-title">Job Offers</div>
+                            <div class="stat-icon hired">
+                                <span>🎉</span>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="hiredCount">0</div>
+                        <div class="stat-change" id="hiredChange">
+                            <span>✅</span>
+                            <span>Successful applications</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card rejected">
+                        <div class="stat-header">
+                            <div class="stat-title">Total Applications</div>
+                            <div class="stat-icon rejected">
+                                <span>📊</span>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="totalCount">0</div>
+                        <div class="stat-change" id="totalChange">
+                            <span>📈</span>
+                            <span>All time applications</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="filter-section">
+                    <div class="filter-header">
+                        <h3 class="filter-title">
+                            <span>🔍</span>
+                            Filter Applications
+                        </h3>
+                        <button class="clear-filters-btn" id="clearFiltersBtn">Clear all filters</button>
+                    </div>
+                    
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label class="filter-label">Status</label>
+                            <select class="filter-select" id="statusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="pending">Pending Review</option>
+                                <option value="interview">Interview Scheduled</option>
+                                <option value="hired">Hired</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Date Range</label>
+                            <select class="filter-select" id="dateFilter">
+                                <option value="">All Time</option>
+                                <option value="7">Last 7 days</option>
+                                <option value="30">Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Job Title</label>
+                            <input type="text" class="filter-input" id="jobFilter" placeholder="Search by job title...">
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Company</label>
+                            <input type="text" class="filter-input" id="companyFilter" placeholder="Search by company...">
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">&nbsp;</label>
+                            <button class="apply-filters-btn" id="applyFiltersBtn">
+                                <span>🔍</span>
+                                Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applications Container -->
+                <div class="applications-container" id="applicationsContainer">
+                    <div class="loading">
+                        <span style="animation: spin 1s linear infinite;">⏳</span>
+                        <span>Loading your applications...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert"></div>
+
+    <script>
+        class ApplicationStatusManager {
+            constructor() {
+                this.currentUser = null;
+                this.allApplications = [];
+                this.filteredApplications = [];
+                this.allJobs = [];
+                this.isLoading = false;
+                
+                this.init();
+            }
+
+            async init() {
+                try {
+                    await this.loadUserData();
+                    this.setupNavigation();
+                    this.setupEventListeners();
+                    await this.loadApplicationsData();
+                    this.renderApplications();
+                    this.updateStatistics();
+                    this.checkProfileCompletion();
+                } catch (error) {
+                    console.error('Failed to initialize application status:', error);
+                    this.showToast('Failed to load application data', 'error');
+                }
+            }
+
+            async loadUserData() {
+                this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                
+                if (!this.currentUser) {
+                    alert('Please log in to view your applications');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                // Redirect employers to their dashboard
+                if (this.currentUser.role === 'employer') {
+                    window.location.href = 'employer_profile.html';
+                    return;
+                }
+
+                // Load additional data
+                this.allJobs = JSON.parse(localStorage.getItem('jobs') || '[]');
+            }
+
+            setupNavigation() {
+                const nav = document.getElementById('mainNav');
+                const currentPath = window.location.pathname.split('/').pop();
+
+                nav.innerHTML = `
+                    <a href="worker_profile.html" ${currentPath === 'worker_profile.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">👤</span>
+                        <span>About Me</span>
+                    </a>
+                    <a href="jobSearch.html" ${currentPath === 'jobSearch.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">🔍</span>
+                        <span>Job Search</span>
+                    </a>
+                    <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">💬</span>
+                        <span>Messages</span>
+                    </a>
+                    <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">💳</span>
+                        <span>Payment</span>
+                    </a>
+                    <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">📋</span>
+                        <span>Rules</span>
+                    </a>
+                    <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">⭐</span>
+                        <span>Ratings</span>
+                    </a>
+                    <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">👥</span>
+                        <span>Community</span>
+                    </a>
+                    <a href="workerVerification.html" ${currentPath === 'workerVerification.html' ? 'class="active"' : ''}>
+                        <span class="nav-icon">✅</span>
+                        <span>Verification</span>
+                    </a>
+                `;
+
+                // Add logout button
+                const logoutBtn = document.createElement('button');
+                logoutBtn.className = 'logout-btn';
+                logoutBtn.innerHTML = '<span>🚪</span><span>Logout</span>';
+                logoutBtn.onclick = () => this.logout();
+                nav.appendChild(logoutBtn);
+            }
+
+            setupEventListeners() {
+                // Filter functionality
+                document.getElementById('applyFiltersBtn').addEventListener('click', () => this.applyFilters());
+                document.getElementById('clearFiltersBtn').addEventListener('click', () => this.clearFilters());
+                
+                // Search on Enter
+                ['jobFilter', 'companyFilter'].forEach(filterId => {
+                    document.getElementById(filterId).addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            this.applyFilters();
+                        }
+                    });
+                });
+            }
+
+            async loadApplicationsData() {
+                try {
+                    this.allApplications = JSON.parse(localStorage.getItem('applications') || '[]');
+                    
+                    // Filter applications for current user
+                    this.allApplications = this.allApplications.filter(app => 
+                        app.applicantId === this.currentUser.id || app.applicantEmail === this.currentUser.email
+                    );
+                    
+                    // Add sample applications if none exist and we have jobs
+                    if (this.allApplications.length === 0 && this.allJobs.length > 0) {
+                        this.addSampleApplications();
+                    }
+                    
+                    this.filteredApplications = [...this.allApplications];
+                    
+                } catch (error) {
+                    console.error('Failed to load applications:', error);
+                    this.allApplications = [];
+                    this.filteredApplications = [];
+                }
+            }
+
+            addSampleApplications() {
+                const sampleApplications = [
+                    {
+                        id: `app_${Date.now()}_1`,
+                        jobId: this.allJobs[0]?.id || 'job1',
+                        jobTitle: this.allJobs[0]?.title || 'Software Engineer',
+                        employerId: this.allJobs[0]?.employerId || 'emp1',
+                        applicantId: this.currentUser.id,
+                        applicantName: this.currentUser.name || 'John Doe',
+                        applicantEmail: this.currentUser.email,
+                        appliedDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                        status: 'interview',
+                        coverLetter: 'I am very excited about this software engineer position. With my experience in full-stack development and passion for creating innovative solutions, I believe I would be a great fit for your team.',
+                        resumeLink: 'https://example.com/resume.pdf',
+                        interviewDate: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                        interviewTime: '14:00',
+                        interviewLocation: 'Zoom Meeting: https://zoom.us/j/123456789',
+                        interviewNotes: 'Technical interview with the development team. Please prepare for coding questions.'
+                    },
+                    {
+                        id: `app_${Date.now()}_2`,
+                        jobId: this.allJobs[1]?.id || 'job2',
+                        jobTitle: this.allJobs[1]?.title || 'Marketing Manager',
+                        employerId: this.allJobs[1]?.employerId || 'emp2',
+                        applicantId: this.currentUser.id,
+                        applicantName: this.currentUser.name || 'John Doe',
+                        applicantEmail: this.currentUser.email,
+                        appliedDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                        status: 'pending',
+                        coverLetter: 'I have extensive experience in digital marketing and would love to contribute to your marketing team.',
+                        resumeLink: ''
+                    }
+                ];
+
+                // Save to localStorage
+                const allStoredApplications = JSON.parse(localStorage.getItem('applications') || '[]');
+                const updatedApplications = [...allStoredApplications, ...sampleApplications];
+                localStorage.setItem('applications', JSON.stringify(updatedApplications));
+                
+                this.allApplications = sampleApplications;
+                this.filteredApplications = [...this.allApplications];
+            }
+
+            applyFilters() {
+                let filtered = [...this.allApplications];
+                
+                // Status filter
+                const status = document.getElementById('statusFilter').value;
+                if (status) {
+                    filtered = filtered.filter(app => app.status === status);
+                }
+                
+                // Date filter
+                const dateRange = document.getElementById('dateFilter').value;
+                if (dateRange) {
+                    const days = parseInt(dateRange);
+                    const cutoffDate = new Date();
+                    cutoffDate.setDate(cutoffDate.getDate() - days);
+                    
+                    filtered = filtered.filter(app => {
+                        const appDate = new Date(app.appliedDate);
+                        return appDate >= cutoffDate;
+                    });
+                }
+                
+                // Job title filter
+                const jobTitle = document.getElementById('jobFilter').value.toLowerCase().trim();
+                if (jobTitle) {
+                    filtered = filtered.filter(app => 
+                        app.jobTitle.toLowerCase().includes(jobTitle)
+                    );
+                }
+                
+                // Company filter
+                const company = document.getElementById('companyFilter').value.toLowerCase().trim();
+                if (company) {
+                    filtered = filtered.filter(app => {
+                        const job = this.allJobs.find(j => j.id === app.jobId);
+                        const companyName = job ? job.company : '';
+                        return companyName.toLowerCase().includes(company);
+                    });
+                }
+                
+                this.filteredApplications = filtered;
+                this.renderApplications();
+                this.updateStatistics();
+            }
+
+            clearFilters() {
+                document.getElementById('statusFilter').value = '';
+                document.getElementById('dateFilter').value = '';
+                document.getElementById('jobFilter').value = '';
+                document.getElementById('companyFilter').value = '';
+                
+                this.filteredApplications = [...this.allApplications];
+                this.renderApplications();
+                this.updateStatistics();
+            }
+
+            renderApplications() {
+                const container = document.getElementById('applicationsContainer');
+                
+                if (this.filteredApplications.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-applications">
+                            <i>📮</i>
+                            <h3>No applications found</h3>
+                            <p>You haven't applied for any jobs yet, or no applications match your current filters. Start exploring opportunities to build your career!</p>
+                            <a href="jobSearch.html" class="action-link">Browse Jobs</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = this.filteredApplications.map(app => this.renderApplicationCard(app)).join('');
+            }
+
+            renderApplicationCard(application) {
+                const job = this.allJobs.find(j => j.id === application.jobId);
+                const companyName = job ? job.company : 'Unknown Company';
+                const timeAgo = this.getTimeAgo(application.appliedDate);
+                
+                let statusClass, statusIcon, statusText;
+                switch(application.status) {
+                    case 'pending':
+                        statusClass = 'status-pending';
+                        statusIcon = '⏳';
+                        statusText = 'Pending Review';
+                        break;
+                    case 'interview':
+                        statusClass = 'status-interview'; 
+                        statusIcon = '📅';
+                        statusText = 'Interview Scheduled';
+                        break;
+                    case 'hired':
+                        statusClass = 'status-hired';
+                        statusIcon = '🎉';
+                        statusText = 'Hired';
+                        break;
+                    case 'rejected':
+                        statusClass = 'status-rejected';
+                        statusIcon = '❌';
+                        statusText = 'Rejected';
+                        break;
+                    default:
+                        statusClass = 'status-pending';
+                        statusIcon = '❓';
+                        statusText = application.status;
+                }
+                
+                let interviewDetails = '';
+                if (application.status === 'interview' && application.interviewDate) {
+                    interviewDetails = `
+                        <div class="interview-details">
+                            <div class="interview-header">
+                                <span>📅</span>
+                                <span>Interview Details</span>
+                            </div>
+                            <div class="interview-grid">
+                                <div class="interview-item">
+                                    <div class="interview-label">Date & Time</div>
+                                    <div class="interview-value">${this.formatDate(application.interviewDate)} at ${application.interviewTime || 'TBD'}</div>
+                                </div>
+                                <div class="interview-item">
+                                    <div class="interview-label">Location/Link</div>
+                                    <div class="interview-value">${application.interviewLocation || 'TBD'}</div>
+                                </div>
+                                ${application.interviewNotes ? `
+                                <div class="interview-item" style="grid-column: 1 / -1;">
+                                    <div class="interview-label">Notes</div>
+                                    <div class="interview-value">${this.escapeHtml(application.interviewNotes)}</div>
+                                </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                return `
+                    <div class="application-card" data-application-id="${application.id}">
+                        <div class="application-header">
+                            <div class="job-title">${this.escapeHtml(application.jobTitle)}</div>
+                            <div class="company-info">
+                                <span>🏢</span>
+                                <span>${this.escapeHtml(companyName)}</span>
+                            </div>
+                            <div class="application-date">Applied ${timeAgo}</div>
+                        </div>
+                        
+                        <div class="application-body">
+                            <div class="application-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Application Status</div>
+                                    <div class="meta-value">
+                                        <span class="status-badge ${statusClass}">
+                                            <span>${statusIcon}</span>
+                                            <span>${statusText}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Applied On</div>
+                                    <div class="meta-value">${this.formatDate(application.appliedDate)}</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Job Type</div>
+                                    <div class="meta-value">${job ? job.type : 'N/A'}</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Salary Range</div>
+                                    <div class="meta-value">${job ? job.salary : 'Not specified'}</div>
+                                </div>
+                            </div>
+                            
+                            ${interviewDetails}
+                            
+                            <div class="action-buttons">
+                                <button class="action-btn btn-view-job" onclick="applicationStatusManager.viewJobDetails('${application.jobId}')">
+                                    <span>👁️</span>
+                                    <span>View Job</span>
+                                </button>
+                                
+                                <button class="action-btn btn-message" onclick="applicationStatusManager.messageEmployer('${application.id}')">
+                                    <span>💬</span>
+                                    <span>Message Employer</span>
+                                </button>
+                                
+                                <button class="action-btn btn-withdraw" 
+                                        onclick="applicationStatusManager.withdrawApplication('${application.id}')"
+                                        ${application.status === 'hired' || application.status === 'rejected' ? 'disabled' : ''}>
+                                    <span>🗑️</span>
+                                    <span>${application.status === 'hired' || application.status === 'rejected' ? 'Cannot Withdraw' : 'Withdraw'}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            updateStatistics() {
+                const stats = {
+                    total: this.allApplications.length,
+                    pending: this.allApplications.filter(app => app.status === 'pending').length,
+                    interview: this.allApplications.filter(app => app.status === 'interview').length,
+                    hired: this.allApplications.filter(app => app.status === 'hired').length
+                };
+
+                document.getElementById('totalCount').textContent = stats.total;
+                document.getElementById('pendingCount').textContent = stats.pending;
+                document.getElementById('interviewCount').textContent = stats.interview;
+                document.getElementById('hiredCount').textContent = stats.hired;
+            }
+
+            checkProfileCompletion() {
+                // Check if profile needs completion
+                const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '{}');
+                const userProfile = registeredUsers[this.currentUser.email] || this.currentUser;
+                
+                const completionFields = [
+                    userProfile.phone,
+                    userProfile.location,
+                    userProfile.experience,
+                    userProfile.education,
+                    userProfile.bio,
+                    userProfile.skills && userProfile.skills.length > 0
+                ];
+                
+                const completed = completionFields.filter(field => field).length;
+                const percentage = Math.round((completed / completionFields.length) * 100);
+                
+                if (percentage < 70) {
+                    document.getElementById('profileNotice').style.display = 'flex';
+                }
+            }
+
+            viewJobDetails(jobId) {
+                const job = this.allJobs.find(j => j.id === jobId);
+                if (job) {
+                    // In a real application, this would navigate to job details page
+                    this.showToast(`Job: ${job.title} at ${job.company}`, 'info');
+                    // window.location.href = `jobDetails.html?id=${jobId}`;
+                } else {
+                    this.showToast('Job details not available', 'warning');
+                }
+            }
+
+            messageEmployer(applicationId) {
+                const application = this.allApplications.find(app => app.id === applicationId);
+                if (!application) {
+                    this.showToast('Application not found', 'error');
+                    return;
+                }
+
+                try {
+                    // Get employer information
+                    const job = this.allJobs.find(j => j.id === application.jobId);
+                    const employerName = job ? job.company : 'Employer';
+                    
+                    // Create message intent for the Message.html page
+                    const messageIntent = {
+                        type: 'worker_to_employer_message',
+                        applicationId: applicationId,
+                        recipientId: application.employerId,
+                        recipientName: employerName,
+                        recipientEmail: application.employerId, // Assuming employerId is email
+                        jobTitle: application.jobTitle,
+                        jobId: application.jobId,
+                        subject: `Regarding my application for ${application.jobTitle}`,
+                        timestamp: new Date().toISOString()
+                    };
+
+                    // Store the intent for the Message page to pick up
+                    localStorage.setItem('messageIntent', JSON.stringify(messageIntent));
+
+                    // Show loading toast and redirect
+                    this.showToast('Opening conversation...', 'info');
+                    
+                    // Redirect to Message.html
+                    setTimeout(() => {
+                        window.location.href = 'Message.html';
+                    }, 500);
+
+                } catch (error) {
+                    console.error('Failed to start conversation:', error);
+                    this.showToast('Failed to open conversation', 'error');
+                }
+            }
+
+            async withdrawApplication(applicationId) {
+                const application = this.allApplications.find(app => app.id === applicationId);
+                if (!application) return;
+
+                if (application.status === 'hired' || application.status === 'rejected') {
+                    this.showToast('Cannot withdraw this application', 'warning');
+                    return;
+                }
+
+                const confirmed = confirm(`Are you sure you want to withdraw your application for ${application.jobTitle}?`);
+                if (!confirmed) return;
+
+                try {
+                    // Update application status to withdrawn
+                    application.status = 'withdrawn';
+                    application.withdrawnAt = new Date().toISOString();
+
+                    // Update in localStorage
+                    const allStoredApplications = JSON.parse(localStorage.getItem('applications') || '[]');
+                    const appIndex = allStoredApplications.findIndex(app => app.id === applicationId);
+                    if (appIndex !== -1) {
+                        allStoredApplications[appIndex] = application;
+                        localStorage.setItem('applications', JSON.stringify(allStoredApplications));
+                    }
+
+                    // Update local arrays
+                    const localIndex = this.allApplications.findIndex(app => app.id === applicationId);
+                    if (localIndex !== -1) {
+                        this.allApplications[localIndex] = application;
+                    }
+
+                    this.applyFilters(); // Refresh the display
+                    this.showToast('Application withdrawn successfully', 'success');
+
+                } catch (error) {
+                    console.error('Failed to withdraw application:', error);
+                    this.showToast('Failed to withdraw application', 'error');
+                }
+            }
+
+            getTimeAgo(dateString) {
+                const date = new Date(dateString);
+                const now = new Date();
+                const diffInDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+
+                if (diffInDays === 0) {
+                    return 'today';
+                } else if (diffInDays === 1) {
+                    return 'yesterday';
+                } else if (diffInDays < 7) {
+                    return `${diffInDays} days ago`;
+                } else if (diffInDays < 30) {
+                    const weeks = Math.floor(diffInDays / 7);
+                    return `${weeks} week${weeks !== 1 ? 's' : ''} ago`;
+                } else {
+                    return date.toLocaleDateString();
+                }
+            }
+
+            formatDate(dateString) {
+                if (!dateString) return 'Not specified';
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.className = `toast show ${type}`;
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+
+                setTimeout(() => {
+                    toast.className = 'toast';
+                }, 3300);
+            }
+
+            logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+
+        // Global variable for onclick handlers
+        let applicationStatusManager;
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            applicationStatusManager = new ApplicationStatusManager();
+            
+            // Make available globally for onclick handlers
+            window.applicationStatusManager = applicationStatusManager;
+        });
+    </script>
+</body>
+</html>

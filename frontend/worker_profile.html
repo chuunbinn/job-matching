@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-MATCHING | My Profile</title>
+    <meta name="description" content="Manage your professional profile on JOB-MATCHING">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #f8961e;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --gray: #adb5bd;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,80 0,100"/></svg>');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .profile-nav {
+            display: flex;
+            background: var(--dark);
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nav::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .profile-nav::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .profile-nav::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .profile-nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 20px;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+
+        .profile-nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nav a.active {
+            background: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+
+        .profile-nav a .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+
+        .profile-header-info {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 16px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-header-info h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-id {
+            font-weight: 500;
+            opacity: 0.9;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .completion-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mode Toggle */
+        .mode-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+            gap: 12px;
+        }
+
+        .mode-btn {
+            padding: 12px 24px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .mode-btn:hover:not(.active) {
+            background: rgba(67, 97, 238, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Sections */
+        .profile-sections {
+            display: grid;
+            gap: 24px;
+        }
+
+        .profile-section {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+
+        .profile-section:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 24px 32px;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            font-size: 1.4rem;
+        }
+
+        .section-body {
+            padding: 32px;
+        }
+
+        /* Form Elements */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--dark);
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .info-value {
+            color: #6b7280;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        /* Skills Management */
+        .skills-input-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .skills-input {
+            flex: 1;
+        }
+
+        .add-skill-btn {
+            padding: 16px 24px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-skill-btn:hover {
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+            min-height: 60px;
+            padding: 20px;
+            border: 2px dashed #e5e7eb;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            align-items: flex-start;
+            align-content: flex-start;
+        }
+
+        .skills-list:empty::after {
+            content: 'Add skills relevant to your work experience';
+            color: #9ca3af;
+            font-size: 0.95rem;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+        }
+
+        .skills-list:not(:empty) {
+            border-color: var(--success);
+            border-style: solid;
+            background: rgba(40, 167, 69, 0.05);
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 2px 4px rgba(67, 97, 238, 0.2);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .skill-remove {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .skill-remove:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Save Button */
+        .save-btn {
+            background: linear-gradient(135deg, var(--success), #20c997);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 32px auto 0;
+            min-width: 160px;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+        }
+
+        .save-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Mode Display */
+        .edit-mode,
+        .view-mode {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .edit-mode.active,
+        .view-mode.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            color: var(--gray);
+            font-style: italic;
+            padding: 24px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px dashed #e5e7eb;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid var(--success);
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        .bio-text {
+            line-height: 1.7;
+            color: #374151;
+            background: #f8f9fa;
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Logout Button */
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+            transform: translateY(-1px);
+        }
+
+        /* Progress Indicator */
+        .profile-progress {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--success), #20c997);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Profile completion styles */
+        .completion-low {
+            color: var(--danger);
+        }
+
+        .completion-medium {
+            color: var(--warning);
+        }
+
+        .completion-high {
+            color: var(--success);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .content {
+                padding: 24px 20px;
+            }
+
+            .profile-nav {
+                flex-wrap: wrap;
+            }
+
+            .profile-nav a {
+                flex: 1 0 50%;
+                min-width: 120px;
+                font-size: 0.9rem;
+                padding: 12px 16px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mode-toggle {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .skills-input-container {
+                flex-direction: column;
+            }
+
+            .section-body {
+                padding: 24px 20px;
+            }
+
+            .profile-header-info {
+                padding: 24px 20px;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading profile...</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="logo">JOB-MATCHING</div>
+                    <p class="subtitle">Your Professional Profile</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="profile-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+                <!-- Navigation will be populated by JavaScript -->
+            </nav>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Profile Header -->
+                <div class="profile-header-info">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <!-- Avatar initials will be set by JavaScript -->
+                    </div>
+                    <h2 id="profileName">Loading...</h2>
+                    <div class="profile-id">ID: <span id="userId">Loading...</span></div>
+                    <div class="completion-badge" id="completionBadge">
+                        <span>📊</span>
+                        <span id="completionText">Profile: 0% Complete</span>
+                    </div>
+                </div>
+
+                <!-- Profile Progress -->
+                <div class="profile-progress">
+                    <div class="progress-header">
+                        <h3>Profile Completion</h3>
+                        <span id="progressPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <span>✅</span>
+                    <span>Profile updated successfully!</span>
+                </div>
+
+                <!-- Mode Toggle -->
+                <div class="mode-toggle">
+                    <button class="mode-btn active" id="viewModeBtn" aria-pressed="true">
+                        <span>👁️</span>
+                        <span>View Profile</span>
+                    </button>
+                    <button class="mode-btn" id="editModeBtn" aria-pressed="false">
+                        <span>✏️</span>
+                        <span>Edit Profile</span>
+                    </button>
+                </div>
+
+                <!-- View Mode -->
+                <div class="profile-sections view-mode active" id="viewMode">
+                    <!-- Contact Information -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <span class="section-icon">📧</span>
+                                Contact Information
+                            </h3>
+                        </div>
+                        <div class="section-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">
+                                        <span>📧</span>
+                                        Email:
+                                    </span>
+                                    <span class="info-value" id="viewEmail">Not provided</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">
+                                        <span>📱</span>
+                                        Phone:
+                                    </span>
+                                    <span class="info-value" id="viewPhone">Not provided</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">
+                                        <span>📍</span>
+                                        Location:
+                                    </span>
+                                    <span class="info-value" id="viewLocation">Not provided</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">
+                                        <span>👤</span>
+                                        Name:
+                                    </span>
+                                    <span class="info-value" id="viewName">Not provided</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Background -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <span class="section-icon">💼</span>
+                                Professional Background
+                            </h3>
+                        </div>
+                        <div class="section-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">
+                                        <span>⏱️</span>
+                                        Experience:
+                                    </span>
+                                    <span class="info-value" id="viewExperience">Not provided</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">
+                                        <span>🎓</span>
+                                        Education:
+                                    </span>
+                                    <span class="info-value" id="viewEducation">Not provided</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <span class="section-icon">🛠️</span>
+                                Skills & Expertise
+                            </h3>
+                        </div>
+                        <div class="section-body">
+                            <div class="skills-list" id="viewSkills">
+                                <div class="empty-state">No skills added yet</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <span class="section-icon">👨‍💼</span>
+                                About Me
+                            </h3>
+                        </div>
+                        <div class="section-body">
+                            <div id="viewBio">
+                                <div class="empty-state">No bio provided yet</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Mode -->
+                <div class="profile-sections edit-mode" id="editMode">
+                    <!-- Contact Information -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <span class="section-icon">📧</span>
+                                Contact Information
+                            </h3>
+                        </div>
+                        <div class="section-body">
+                            <div class="info-grid">
+                                <div class="form-group">
+                                    <label class="info-label" for="editName">
+                                        <span>👤</span>
+                                        Full Name
+                                    </label>
+                                    <input type="text" id="editName" class="form-input"
+                                        placeholder="Enter your full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="info-label" for="editEmail">
+                                        <span>📧</span>
+                                        Email Address
+                                    </label>
+                                    <input type="email" id="editEmail" class="form-input"
+                                        placeholder="Enter your email address" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="info-label" for="editPhone">
+                                        <span>📱</span>
+                                        Phone Number
+                                    </label>
+                                    <input type="tel" id="editPhone" class="form-input"
+                                        placeholder="Enter your phone number">
+                                </div>
+                                <div class="form-group">
+                                    <label class="info-label" for="editLocation">
+                                        <span>📍</span>
+                                        Location
+                                    </label>
+                                    <input type="text" id="editLocation" class="form-input"
+                                        placeholder="Enter your city, state/country">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Background -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <span class="section-icon">💼</span>
+                                Professional Background
+                            </h3>
+                        </div>
+                        <div class="section-body">
+                            <div class="info-grid">
+                                <div class="form-group">
+                                    <label class="info-label" for="editExperience">
+                                        <span>⏱️</span>
+                                        Experience Level
+                                    </label>
+                                    <select id="editExperience" class="form-select">
+                                        <option value="">Select experience level</option>
+                                        <option value="0">Fresh Graduate / Entry Level</option>
+                                        <option value="1">1 year</option>
+                                        <option value="2">2 years</option>
+                                        <option value="3">3 years</option>
+                                        <option value="4">4 years</option>
+                                        <option value="5">5 years</option>
+                                        <option value="6-10">6-10 years</option>
+                                        <option value="10+">10+ years</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="info-label" for="editEducation">
+                                        <span>🎓</span>
+                                        Education Background
+                                    </label>
+                                    <input type="text" id="editEducation" class="form-input"
+                                        placeholder="e.g., Bachelor's in Computer Science">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <span class="section-icon">🛠️</span>
+                                Skills & Expertise
+                            </h3>
+                        </div>
+                        <div class="section-body">
+                            <div class="skills-input-container">
+                                <input type="text" id="skillInput" class="form-input skills-input"
+                                    placeholder="Enter a skill (e.g., JavaScript, Customer Service, Plumbing)">
+                                <button type="button" class="add-skill-btn" id="addSkillBtn">
+                                    <span>➕</span>
+                                    <span>Add Skill</span>
+                                </button>
+                            </div>
+                            <div class="skills-list" id="editSkills"></div>
+                        </div>
+                    </div>
+
+                    <!-- About -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <span class="section-icon">👨‍💼</span>
+                                About Me
+                            </h3>
+                        </div>
+                        <div class="section-body">
+                            <div class="form-group">
+                                <label class="info-label" for="editBio">
+                                    <span>📝</span>
+                                    Professional Bio
+                                </label>
+                                <textarea id="editBio" class="form-textarea"
+                                    placeholder="Tell employers about yourself, your experience, career goals, and what makes you unique. This helps employers understand your background and interests."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="save-btn" id="saveProfileBtn">
+                        <span class="btn-text">💾 Save Profile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Utility Scripts -->
+    <script src="js/utils/dom.js"></script>
+    <script src="js/utils/events.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/ui/components.js"></script>
+    <script src="js/services/email.js"></script>
+    <script src="logout.js"></script>
+
+    <script>
+        class WorkerProfileManager {
+            constructor() {
+                this.currentUser = null;
+                this.userSkills = [];
+                this.isLoading = false;
+                this.apiBaseUrl = `http://localhost:5000//api`;
+                this.token = localStorage.getItem('userToken');
+
+                this.init();
+            }
+
+            async init() {
+                try {
+                    this.showLoading(true);
+                    await this.checkAuth();
+                    await this.loadUserData();
+                    this.setupNavigation();
+                    this.setupEventListeners();
+                    this.updateViewMode();
+                    this.calculateProfileCompletion();
+                    this.showLoading(false);
+                } catch (error) {
+                    console.error('Failed to initialize profile:', error);
+                    this.handleError('Failed to load profile data');
+                    this.showLoading(false);
+                }
+            }
+
+            async checkAuth() {
+                if (!this.token) {
+                    this.showToast('Please log in first', 'warning');
+                    setTimeout(() => window.location.href = 'login.html', 1500);
+                    throw new Error('No auth token');
+                }
+
+                try {
+                     const response = await fetch(`${this.apiBaseUrl}/auth/me`, {
+                        headers: {
+                            'Authorization': `Bearer ${this.token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Authentication failed');
+                    }
+
+                    const data = await response.json();
+                    if (!data.success) {
+                        throw new Error('Invalid user data');
+                    }
+
+                    this.currentUser = data.user;
+
+                    if (this.currentUser.role !== 'worker') {
+                        this.showToast('Access denied. Worker account required.', 'error');
+                        setTimeout(() => window.location.href = 'employer_profile.html', 1500);
+                        throw new Error('Invalid role');
+                    }
+
+                } catch (error) {
+                    console.error('Auth check failed:', error);
+                    localStorage.removeItem('userToken');
+                    localStorage.removeItem('currentUser');
+                    this.showToast('Session expired. Please log in again.', 'warning');
+                    setTimeout(() => window.location.href = 'login.html', 1500);
+                    throw error;
+                }
+            }
+
+            async loadUserData() {
+                try {
+                    if (this.currentUser.skills) {
+                        if (typeof this.currentUser.skills === 'string') {
+                            this.userSkills = this.currentUser.skills.split(',').map(s => s.trim()).filter(s => s.length > 0);
+                        } else if (Array.isArray(this.currentUser.skills)) {
+                            this.userSkills = [...this.currentUser.skills];
+                        }
+                    }
+
+                    this.updateHeaderInfo();
+                } catch (error) {
+                    console.error('Failed to load user data:', error);
+                    throw error;
+                }
+            }
+
+            updateHeaderInfo() {
+                if (!this.currentUser) return;
+
+                const profileName = document.getElementById('profileName');
+                const userId = document.getElementById('userId');
+                const profileAvatar = document.getElementById('profileAvatar');
+
+                const name = this.currentUser.name || 'User';
+                profileName.textContent = name;
+                userId.textContent = this.currentUser._id || this.currentUser.id;
+
+                const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                profileAvatar.textContent = initials;
+            }
+
+            setupNavigation() {
+                const nav = document.getElementById('mainNav');
+                const currentPath = window.location.pathname.split('/').pop();
+
+                nav.innerHTML = `
+                <a href="worker_profile.html" ${currentPath === 'worker_profile.html' ? 'class="active"' : ''}>
+                    <span class="nav-icon">👤</span>
+                    <span>About Me</span>
+                </a>
+                <a href="jobSearch.html" ${currentPath === 'jobSearch.html' ? 'class="active"' : ''}>
+                    <span class="nav-icon">🔍</span>
+                    <span>Job Search</span>
+                </a>
+                <a href="Message.html" ${currentPath === 'Message.html' ? 'class="active"' : ''}>
+                    <span class="nav-icon">💬</span>
+                    <span>Messages</span>
+                </a>
+                <a href="payment.html" ${currentPath === 'payment.html' ? 'class="active"' : ''}>
+                    <span class="nav-icon">💳</span>
+                    <span>Payment</span>
+                </a>
+                <a href="rules.html" ${currentPath === 'rules.html' ? 'class="active"' : ''}>
+                    <span class="nav-icon">📋</span>
+                    <span>Rules</span>
+                </a>
+                <a href="ratings.html" ${currentPath === 'ratings.html' ? 'class="active"' : ''}>
+                    <span class="nav-icon">⭐</span>
+                    <span>Ratings</span>
+                </a>
+                <a href="community.html" ${currentPath === 'community.html' ? 'class="active"' : ''}>
+                    <span class="nav-icon">👥</span>
+                    <span>Community</span>
+                </a>
+                <a href="workerVerification.html" ${currentPath === 'workerVerification.html' ? 'class="active"' : ''}>
+                    <span class="nav-icon">✅</span>
+                    <span>Verification</span>
+                </a>
+                <button class="logout-btn" onclick="profileManager.logout()">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </button>
+            `;
+            }
+
+            setupEventListeners() {
+                document.getElementById('viewModeBtn').addEventListener('click', () => this.switchMode('view'));
+                document.getElementById('editModeBtn').addEventListener('click', () => this.switchMode('edit'));
+                document.getElementById('addSkillBtn').addEventListener('click', () => this.addSkill());
+                document.getElementById('skillInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        this.addSkill();
+                    }
+                });
+                document.getElementById('saveProfileBtn').addEventListener('click', () => this.saveProfile());
+                this.setupAutoSave();
+            }
+
+            setupAutoSave() {
+                const inputs = ['editEmail', 'editPhone', 'editLocation', 'editUsername', 'editExperience', 'editEducation', 'editBio'];
+                let autoSaveTimeout;
+
+                inputs.forEach(inputId => {
+                    const element = document.getElementById(inputId);
+                    if (element) {
+                        element.addEventListener('input', () => {
+                            clearTimeout(autoSaveTimeout);
+                            autoSaveTimeout = setTimeout(() => {
+                                this.saveProfile(true);
+                            }, 2000);
+                        });
+                    }
+                });
+            }
+
+            switchMode(mode) {
+                const viewMode = document.getElementById('viewMode');
+                const editMode = document.getElementById('editMode');
+                const viewBtn = document.getElementById('viewModeBtn');
+                const editBtn = document.getElementById('editModeBtn');
+
+                if (mode === 'view') {
+                    viewMode.classList.add('active');
+                    editMode.classList.remove('active');
+                    viewBtn.classList.add('active');
+                    editBtn.classList.remove('active');
+                    viewBtn.setAttribute('aria-pressed', 'true');
+                    editBtn.setAttribute('aria-pressed', 'false');
+                    this.updateViewMode();
+                } else {
+                    editMode.classList.add('active');
+                    viewMode.classList.remove('active');
+                    editBtn.classList.add('active');
+                    viewBtn.classList.remove('active');
+                    editBtn.setAttribute('aria-pressed', 'true');
+                    viewBtn.setAttribute('aria-pressed', 'false');
+                    this.updateEditMode();
+                }
+            }
+
+            updateViewMode() {
+                if (!this.currentUser) return;
+
+                document.getElementById('viewEmail').textContent = this.currentUser.email || 'Not provided';
+                document.getElementById('viewPhone').textContent = this.currentUser.phone || 'Not provided';
+                document.getElementById('viewLocation').textContent = this.currentUser.location || 'Not provided';
+                document.getElementById('viewUsername').textContent = this.currentUser.name || 'Not provided';
+
+                const experienceText = this.currentUser.experience ?
+                    (typeof this.currentUser.experience === 'number' || !isNaN(this.currentUser.experience) ?
+                        `${this.currentUser.experience} ${this.currentUser.experience === '1' ? 'year' : 'years'} of experience` :
+                        this.currentUser.experience) : 'Not provided';
+                document.getElementById('viewExperience').textContent = experienceText;
+                document.getElementById('viewEducation').textContent = this.currentUser.education || 'Not provided';
+
+                this.updateSkillsDisplay('viewSkills', false);
+
+                const bioContainer = document.getElementById('viewBio');
+                if (this.currentUser.bio && this.currentUser.bio.trim()) {
+                    bioContainer.innerHTML = `<div class="bio-text">${this.escapeHtml(this.currentUser.bio)}</div>`;
+                } else {
+                    bioContainer.innerHTML = '<div class="empty-state">No bio provided yet. Add a bio to tell employers about yourself!</div>';
+                }
+            }
+
+            updateEditMode() {
+                if (!this.currentUser) return;
+
+                document.getElementById('editEmail').value = this.currentUser.email || '';
+                document.getElementById('editPhone').value = this.currentUser.phone || '';
+                document.getElementById('editLocation').value = this.currentUser.location || '';
+                document.getElementById('editUsername').value = this.currentUser.name || '';
+                document.getElementById('editExperience').value = this.currentUser.experience || '';
+                document.getElementById('editEducation').value = this.currentUser.education || '';
+                document.getElementById('editBio').value = this.currentUser.bio || '';
+
+                this.updateSkillsDisplay('editSkills', true);
+            }
+
+            addSkill() {
+                const skillInput = document.getElementById('skillInput');
+                const skill = skillInput.value.trim();
+
+                if (!skill) {
+                    this.showToast('Please enter a skill', 'warning');
+                    return;
+                }
+
+                if (this.userSkills.includes(skill)) {
+                    this.showToast('Skill already added', 'warning');
+                    return;
+                }
+
+                if (this.userSkills.length >= 20) {
+                    this.showToast('Maximum 20 skills allowed', 'warning');
+                    return;
+                }
+
+                this.userSkills.push(skill);
+                skillInput.value = '';
+                this.updateSkillsDisplay('editSkills', true);
+                this.showToast('Skill added successfully', 'success');
+                this.calculateProfileCompletion();
+            }
+
+            removeSkill(skill) {
+                this.userSkills = this.userSkills.filter(s => s !== skill);
+                this.updateSkillsDisplay('editSkills', true);
+                this.showToast('Skill removed', 'info');
+                this.calculateProfileCompletion();
+            }
+
+            updateSkillsDisplay(containerId, editable) {
+                const container = document.getElementById(containerId);
+
+                if (this.userSkills.length === 0) {
+                    if (editable) {
+                        container.innerHTML = '';
+                    } else {
+                        container.innerHTML = '<div class="empty-state">No skills added yet. Add skills to improve your profile!</div>';
+                    }
+                    return;
+                }
+
+                container.innerHTML = this.userSkills.map(skill => {
+                    const removeBtn = editable ?
+                        `<button type="button" class="skill-remove" onclick="profileManager.removeSkill('${this.escapeHtml(skill)}')" aria-label="Remove ${skill}">×</button>` :
+                        '';
+                    return `<span class="skill-tag">${this.escapeHtml(skill)}${removeBtn}</span>`;
+                }).join('');
+            }
+
+            calculateProfileCompletion() {
+                if (!this.currentUser) return 0;
+
+                const fields = [
+                    this.currentUser.email,
+                    this.currentUser.phone,
+                    this.currentUser.location,
+                    this.currentUser.name,
+                    this.currentUser.experience,
+                    this.currentUser.education,
+                    this.currentUser.bio,
+                    this.userSkills.length > 0
+                ];
+
+                const completed = fields.filter(field => field && field !== 'Not provided').length;
+                const percentage = Math.round((completed / fields.length) * 100);
+
+                const progressFill = document.getElementById('progressFill');
+                const progressPercentage = document.getElementById('progressPercentage');
+                const completionText = document.getElementById('completionText');
+                const completionBadge = document.getElementById('completionBadge');
+
+                if (progressFill) progressFill.style.width = `${percentage}%`;
+                if (progressPercentage) progressPercentage.textContent = `${percentage}%`;
+                if (completionText) completionText.textContent = `Profile: ${percentage}% Complete`;
+
+                if (completionBadge) {
+                    completionBadge.className = 'completion-badge';
+                    if (percentage < 50) {
+                        completionBadge.classList.add('completion-low');
+                    } else if (percentage < 80) {
+                        completionBadge.classList.add('completion-medium');
+                    } else {
+                        completionBadge.classList.add('completion-high');
+                    }
+                }
+
+                return percentage;
+            }
+
+            async saveProfile(silent = false) {
+                if (this.isLoading) return;
+
+                const saveBtn = document.getElementById('saveProfileBtn');
+
+                try {
+                    if (!silent) {
+                        this.setLoadingState(saveBtn, true);
+                    }
+
+                    const email = document.getElementById('editEmail').value.trim();
+                    if (!email || !this.isValidEmail(email)) {
+                        throw new Error('Please enter a valid email address');
+                    }
+
+                    const profileData = {
+                        name: document.getElementById('editUsername').value.trim(),
+                        phone: document.getElementById('editPhone').value.trim(),
+                        location: document.getElementById('editLocation').value.trim(),
+                        experience: document.getElementById('editExperience').value,
+                        education: document.getElementById('editEducation').value.trim(),
+                        bio: document.getElementById('editBio').value.trim(),
+                        skills: [...this.userSkills]
+                    };
+
+                    const response = await fetch(`${this.apiBaseUrl}/users/profile`, {
+                        method: 'PUT',
+                        headers: {
+                            'Authorization': `Bearer ${this.token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(profileData)
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to save profile');
+                    }
+
+                    const data = await response.json();
+                    if (!data.success) {
+                        throw new Error(data.message || 'Failed to save profile');
+                    }
+
+                    this.currentUser = { ...this.currentUser, ...data.user };
+                    localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+
+                    if (data.user.skills && Array.isArray(data.user.skills)) {
+                        this.userSkills = [...data.user.skills];
+                    }
+
+                    this.updateHeaderInfo();
+                    this.calculateProfileCompletion();
+
+                    if (!silent) {
+                        this.showSuccessMessage();
+                        this.switchMode('view');
+                        this.showToast('Profile saved successfully!', 'success');
+                    }
+
+                } catch (error) {
+                    console.error('Failed to save profile:', error);
+                    this.showToast(error.message || 'Failed to save profile', 'error');
+                } finally {
+                    if (!silent) {
+                        this.setLoadingState(saveBtn, false);
+                    }
+                }
+            }
+
+            showLoading(show) {
+                if (show) {
+                    document.body.style.cursor = 'wait';
+                } else {
+                    document.body.style.cursor = 'default';
+                }
+            }
+
+            showSuccessMessage() {
+                const successMessage = document.getElementById('successMessage');
+                if (successMessage) {
+                    successMessage.classList.add('show');
+                    setTimeout(() => {
+                        successMessage.classList.remove('show');
+                    }, 3000);
+                }
+            }
+
+            setLoadingState(button, loading) {
+                this.isLoading = loading;
+                button.disabled = loading;
+                if (loading) {
+                    button.textContent = 'Saving...';
+                } else {
+                    button.innerHTML = '<span class="btn-text">💾 Save Profile</span>';
+                }
+            }
+
+            showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+                toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 8px;
+                color: white;
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            `;
+
+                const colors = {
+                    success: '#28a745',
+                    error: '#dc3545',
+                    warning: '#f8961e',
+                    info: '#17a2b8'
+                };
+
+                toast.style.background = colors[type] || colors.info;
+                toast.textContent = message;
+
+                document.body.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.animation = 'slideOut 0.3s ease forwards';
+                    setTimeout(() => {
+                        if (document.body.contains(toast)) {
+                            document.body.removeChild(toast);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+
+            isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            handleError(message) {
+                console.error(message);
+                this.showToast(message, 'error');
+            }
+
+            logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('userToken');
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+
+        let profileManager;
+        document.addEventListener('DOMContentLoaded', () => {
+            profileManager = new WorkerProfileManager();
+        });
+
+        const toastStyles = document.createElement('style');
+        toastStyles.textContent = `
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    `;
+        document.head.appendChild(toastStyles);
+    </script>
+</body>
+
+</html>

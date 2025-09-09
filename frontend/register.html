@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOB-MATCHING | Create Account</title>
+    <meta name="description" content="Join JOB-MATCHING - Create your account today">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 540px;
+            padding: 48px 40px;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .register-container:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 32px;
+            font-size: 1rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            width: 33.33%;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .role-selection {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        
+        .role-btn {
+            flex: 1;
+            padding: 16px 20px;
+            background: #f8fafc;
+            color: #374151;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .role-btn:hover {
+            border-color: #667eea;
+            background: #f0f7ff;
+        }
+        
+        .role-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .role-icon {
+            font-size: 1.5rem;
+        }
+        
+        .role-title {
+            font-size: 1rem;
+        }
+        
+        .role-desc {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+        
+        .required {
+            color: #ef4444;
+        }
+        
+        .input-container {
+            position: relative;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group input.error,
+        .form-group select.error,
+        .form-group textarea.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        
+        .form-group input.success,
+        .form-group select.success,
+        .form-group textarea.success {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.3s ease;
+        }
+        
+        .password-toggle:hover {
+            color: #374151;
+        }
+        
+        .validation-icon {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .validation-icon.show {
+            opacity: 1;
+        }
+        
+        .validation-icon.success {
+            color: #10b981;
+        }
+        
+        .validation-icon.error {
+            color: #ef4444;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .password-strength {
+            margin-top: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .strength-bar {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin: 4px 0;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        .strength-weak { background: #ef4444; width: 25%; }
+        .strength-fair { background: #f59e0b; width: 50%; }
+        .strength-good { background: #3b82f6; width: 75%; }
+        .strength-strong { background: #10b981; width: 100%; }
+        
+        .skills-input-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .skills-input {
+            flex: 1;
+        }
+        
+        .add-skill-btn {
+            padding: 16px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .add-skill-btn:hover {
+            background: #5a67d8;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            min-height: 40px;
+            padding: 12px;
+            border: 2px dashed #e5e7eb;
+            border-radius: 12px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .skills-list:empty::after {
+            content: 'Add skills relevant to your work';
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        .skills-list:not(:empty) {
+            border-color: #10b981;
+            border-style: solid;
+        }
+        
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .skill-remove {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s ease;
+        }
+        
+        .skill-remove:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .worker-fields,
+        .employer-fields {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .worker-fields.show,
+        .employer-fields.show {
+            opacity: 1;
+            max-height: 1000px;
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .register-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25);
+        }
+        
+        .register-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .register-btn .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+        
+        .register-btn.loading .loading {
+            display: inline-block;
+        }
+        
+        .register-btn.loading .btn-text {
+            opacity: 0.7;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .links {
+            text-align: center;
+            margin-top: 24px;
+        }
+        
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .links a:hover {
+            color: #764ba2;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #e5e7eb;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: white;
+            color: #374151;
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 24px 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .terms-checkbox input {
+            margin-top: 2px;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+        
+        .terms-text {
+            color: #6b7280;
+        }
+        
+        .terms-text a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .terms-text a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 640px) {
+            .register-container {
+                padding: 32px 24px;
+                margin: 16px;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .role-selection {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .skills-input-container {
+                flex-direction: column;
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <a href="login.html" class="back-btn">← Back to Login</a>
+    
+    <div class="register-container">
+        <div class="logo">JOB-MATCHING</div>
+        <p class="subtitle">Create your account and start your journey</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="step-indicator" id="stepIndicator">
+            Step 1 of 3: Choose Your Role
+        </div>
+        
+        <form id="registerForm" novalidate>
+            <!-- Step 1: Role Selection -->
+            <div class="form-step active" id="step1">
+                <div class="role-selection">
+                    <div class="role-btn" data-role="worker" id="workerBtn">
+                        <span class="role-icon">💼</span>
+                        <div class="role-title">Job Seeker</div>
+                        <div class="role-desc">Find great opportunities</div>
+                    </div>
+                    <div class="role-btn" data-role="employer" id="employerBtn">
+                        <span class="role-icon">🏢</span>
+                        <div class="role-title">Employer</div>
+                        <div class="role-desc">Hire skilled professionals</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: Basic Information -->
+            <div class="form-step" id="step2">
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required">*</span></label>
+                    <div class="input-container">
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name"
+                            autocomplete="name"
+                            placeholder="Enter your full name"
+                            required 
+                        >
+                        <span class="validation-icon" id="nameIcon"></span>
+                    </div>
+                    <div class="error-message" id="nameError">
+                        <span>⚠️</span>
+                        <span class="error-text"></span>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email"
+                                autocomplete="email"
+                                placeholder="Enter your email"
+                                required 
+                            >
+                            <span class="validation-icon" id="emailIcon"></span>
+                        </div>
+                        <div class="error-message" id="emailError">
+                            <span>⚠️</span>
+                            <span class="error-text"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone"
+                                autocomplete="tel"
+                                placeholder="+60 12-345-6789"
+                                required 
+                            >
+                            <span class="validation-icon" id="phoneIcon"></span>
+                        </div>
+                        <div class="error-message" id="phoneError">
+                            <span>⚠️</span>
+                            <span class="error-text"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <div class="input-container">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            autocomplete="new-password"
+                            placeholder="Create a strong password"
+                            required 
+                        >
+                        <button type="button" class="password-toggle" id="passwordToggle">👁️</button>
+                        <span class="validation-icon" id="passwordIcon"></span>
+                    </div>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">Password strength: Weak</div>
+                    </div>
+                    <div class="error-message" id="passwordError">
+                        <span>⚠️</span>
+                        <span class="error-text"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Role-specific Information -->
+            <div class="form-step" id="step3">
+                <div class="worker-fields" id="workerFields">
+                    <div class="form-group">
+                        <label for="skills">Skills & Expertise</label>
+                        <div class="skills-input-container">
+                            <input 
+                                type="text" 
+                                id="skillInput" 
+                                class="skills-input"
+                                placeholder="Enter a skill (e.g., JavaScript, Customer Service)"
+                            >
+                            <button type="button" class="add-skill-btn" id="addSkillBtn">Add</button>
+                        </div>
+                        <div class="skills-list" id="skillsList"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experience">Years of Experience</label>
+                            <select id="experience" name="experience">
+                                <option value="">Select experience</option>
+                                <option value="0">Fresh Graduate / Entry Level</option>
+                                <option value="1">1 year</option>
+                                <option value="2">2 years</option>
+                                <option value="3">3 years</option>
+                                <option value="4">4 years</option>
+                                <option value="5">5 years</option>
+                                <option value="6-10">6-10 years</option>
+                                <option value="10+">10+ years</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="education">Education Level</label>
+                            <select id="education" name="education">
+                                <option value="">Select education</option>
+                                <option value="High School">High School</option>
+                                <option value="Certificate">Certificate/Diploma</option>
+                                <option value="Bachelor">Bachelor's Degree</option>
+                                <option value="Master">Master's Degree</option>
+                                <option value="PhD">PhD/Doctorate</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="employer-fields" id="employerFields">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">Company Name <span class="required">*</span></label>
+                            <div class="input-container">
+                                <input 
+                                    type="text" 
+                                    id="company" 
+                                    name="company"
+                                    placeholder="Enter company name"
+                                >
+                                <span class="validation-icon" id="companyIcon"></span>
+                            </div>
+                            <div class="error-message" id="companyError">
+                                <span>⚠️</span>
+                                <span class="error-text"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="industry">Industry <span class="required">*</span></label>
+                            <select id="industry" name="industry">
+                                <option value="">Select industry</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Education">Education</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Retail">Retail</option>
+                                <option value="Construction">Construction</option>
+                                <option value="Hospitality">Hospitality</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="error-message" id="industryError">
+                                <span>⚠️</span>
+                                <span class="error-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input 
+                                type="text" 
+                                id="location" 
+                                name="location"
+                                placeholder="Enter city, state/region"
+                            >
+                            <span class="validation-icon" id="locationIcon"></span>
+                        </div>
+                        <div class="error-message" id="locationError">
+                            <span>⚠️</span>
+                            <span class="error-text"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="termsAccepted" required>
+                    <div class="terms-text">
+                        I agree to the <a href="#" target="_blank">Terms of Service</a> and 
+                        <a href="#" target="_blank">Privacy Policy</a>. I understand that my information 
+                        will be used to connect me with relevant opportunities on this platform.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-navigation">
+                <button type="button" class="register-btn" id="nextBtn" style="display: none;">
+                    <div class="loading"></div>
+                    <span class="btn-text">Next Step</span>
+                </button>
+                <button type="button" class="register-btn" id="prevBtn" style="display: none; background: #6b7280;">
+                    <span class="btn-text">Previous</span>
+                </button>
+                <button type="submit" class="register-btn" id="submitBtn" style="display: none;">
+                    <div class="loading"></div>
+                    <span class="btn-text">Create Account</span>
+                </button>
+            </div>
+        </form>
+        
+        <div class="links">
+            <p>Already have an account? <a href="login.html">Sign in here</a></p>
+        </div>
+    </div>
+
+    <script>
+        class RegistrationManager {
+            constructor() {
+                this.apiBaseUrl = 'http://localhost:5000//api';
+                this.currentStep = 1;
+                this.selectedRole = null;
+                this.userSkills = [];
+                this.validationState = {};
+                
+                this.initializeEventListeners();
+                this.updateStepDisplay();
+            }
+            
+            initializeEventListeners() {
+                // Role selection
+                document.querySelectorAll('.role-btn').forEach(btn => {
+                    btn.addEventListener('click', this.selectRole.bind(this));
+                });
+                
+                // Navigation buttons
+                document.getElementById('nextBtn').addEventListener('click', this.nextStep.bind(this));
+                document.getElementById('prevBtn').addEventListener('click', this.prevStep.bind(this));
+                document.getElementById('submitBtn').addEventListener('click', this.submitForm.bind(this));
+                
+                // Form validation
+                this.setupValidation();
+                
+                // Skills management
+                document.getElementById('addSkillBtn').addEventListener('click', this.addSkill.bind(this));
+                document.getElementById('skillInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        this.addSkill();
+                    }
+                });
+                
+                // Password toggle
+                document.getElementById('passwordToggle').addEventListener('click', this.togglePassword.bind(this));
+            }
+            
+            setupValidation() {
+                const inputs = ['name', 'email', 'phone', 'password'];
+                
+                inputs.forEach(inputId => {
+                    const input = document.getElementById(inputId);
+                    input.addEventListener('input', () => this.validateField(inputId));
+                    input.addEventListener('blur', () => this.validateField(inputId));
+                });
+                
+                // Password strength
+                document.getElementById('password').addEventListener('input', this.updatePasswordStrength.bind(this));
+            }
+            
+            selectRole(e) {
+                const role = e.currentTarget.dataset.role;
+                this.selectedRole = role;
+                
+                // Update UI
+                document.querySelectorAll('.role-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                e.currentTarget.classList.add('active');
+                
+                // Enable next button
+                this.updateNavigationButtons();
+            }
+            
+            nextStep() {
+                if (this.validateCurrentStep()) {
+                    this.currentStep++;
+                    this.updateStepDisplay();
+                    this.updateNavigationButtons();
+                    this.updateProgressBar();
+                }
+            }
+            
+            prevStep() {
+                this.currentStep--;
+                this.updateStepDisplay();
+                this.updateNavigationButtons();
+                this.updateProgressBar();
+            }
+            
+            updateStepDisplay() {
+                document.querySelectorAll('.form-step').forEach(step => {
+                    step.style.display = 'none';
+                });
+                
+                const currentStepElement = document.getElementById(`step${this.currentStep}`);
+                if (currentStepElement) {
+                    currentStepElement.style.display = 'block';
+                }
+                
+                // Update step indicator
+                const stepTexts = [
+                    'Step 1 of 3: Choose Your Role',
+                    'Step 2 of 3: Basic Information',
+                    'Step 3 of 3: Additional Details'
+                ];
+                document.getElementById('stepIndicator').textContent = stepTexts[this.currentStep - 1];
+                
+                // Show role-specific fields in step 3
+                if (this.currentStep === 3 && this.selectedRole) {
+                    document.getElementById('workerFields').classList.toggle('show', this.selectedRole === 'worker');
+                    document.getElementById('employerFields').classList.toggle('show', this.selectedRole === 'employer');
+                }
+            }
+            
+            updateNavigationButtons() {
+                const nextBtn = document.getElementById('nextBtn');
+                const prevBtn = document.getElementById('prevBtn');
+                const submitBtn = document.getElementById('submitBtn');
+                
+                // Hide all buttons first
+                nextBtn.style.display = 'none';
+                prevBtn.style.display = 'none';
+                submitBtn.style.display = 'none';
+                
+                if (this.currentStep === 1) {
+                    nextBtn.style.display = 'block';
+                    nextBtn.disabled = !this.selectedRole;
+                } else if (this.currentStep === 2) {
+                    nextBtn.style.display = 'block';
+                    prevBtn.style.display = 'block';
+                    prevBtn.style.width = '48%';
+                    nextBtn.style.width = '48%';
+                    nextBtn.style.marginLeft = '4%';
+                } else if (this.currentStep === 3) {
+                    submitBtn.style.display = 'block';
+                    prevBtn.style.display = 'block';
+                    prevBtn.style.width = '48%';
+                    submitBtn.style.width = '48%';
+                    submitBtn.style.marginLeft = '4%';
+                }
+            }
+            
+            updateProgressBar() {
+                const progress = (this.currentStep / 3) * 100;
+                document.getElementById('progressFill').style.width = `${progress}%`;
+            }
+            
+            validateCurrentStep() {
+                if (this.currentStep === 1) {
+                    return this.selectedRole !== null;
+                } else if (this.currentStep === 2) {
+                    const requiredFields = ['name', 'email', 'phone', 'password'];
+                    return requiredFields.every(field => this.validateField(field));
+                } else if (this.currentStep === 3) {
+                    if (this.selectedRole === 'employer') {
+                        return this.validateField('company') && this.validateField('industry');
+                    }
+                    return document.getElementById('termsAccepted').checked;
+                }
+                return true;
+            }
+            
+            async validateField(fieldId) {
+                const field = document.getElementById(fieldId);
+                const value = field.value.trim();
+                const errorElement = document.getElementById(`${fieldId}Error`);
+                const iconElement = document.getElementById(`${fieldId}Icon`);
+                
+                this.clearValidation(field, errorElement, iconElement);
+                
+                let isValid = true;
+                let errorMessage = '';
+                
+                // Required field check
+                if (!value && this.isRequiredField(fieldId)) {
+                    errorMessage = 'This field is required';
+                    isValid = false;
+                }
+                
+                // Field-specific validation
+                if (value) {
+                    switch (fieldId) {
+                        case 'name':
+                            if (value.length < 2) {
+                                errorMessage = 'Name must be at least 2 characters';
+                                isValid = false;
+                            }
+                            break;
+                        case 'email':
+                            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                            if (!emailRegex.test(value)) {
+                                errorMessage = 'Please enter a valid email address';
+                                isValid = false;
+                            } else {
+                                // Only check email existence if basic validation passes
+                                try {
+                                    const exists = await this.emailExists(value);
+                                    if (exists) {
+                                        errorMessage = 'This email is already registered';
+                                        isValid = false;
+                                    }
+                                } catch (error) {
+                                    console.warn('Email check failed:', error.message);
+                                    // Don't fail validation if email check fails - just warn
+                                    // This prevents blocking registration due to network issues
+                                }
+                            }
+                            break;
+                        case 'phone':
+                            const phoneRegex = /^[\+]?[0-9\-\s\(\)]{10,}$/;
+                            if (!phoneRegex.test(value)) {
+                                errorMessage = 'Please enter a valid phone number';
+                                isValid = false;
+                            }
+                            break;
+                        case 'password':
+                            if (value.length < 8) {
+                                errorMessage = 'Password must be at least 8 characters';
+                                isValid = false;
+                            }
+                            break;
+                        case 'company':
+                            if (value.length < 2) {
+                                errorMessage = 'Company name must be at least 2 characters';
+                                isValid = false;
+                            }
+                            break;
+                        case 'industry':
+                            if (!value) {
+                                errorMessage = 'Please select an industry';
+                                isValid = false;
+                            }
+                            break;
+                    }
+                }
+                
+                if (isValid) {
+                    this.showSuccess(field, iconElement);
+                } else {
+                    this.showError(field, errorElement, iconElement, errorMessage);
+                }
+                
+                this.validationState[fieldId] = isValid;
+                return isValid;
+            }
+            
+            isRequiredField(fieldId) {
+                const requiredFields = ['name', 'email', 'phone', 'password'];
+                if (this.selectedRole === 'employer') {
+                    requiredFields.push('company', 'industry');
+                }
+                return requiredFields.includes(fieldId);
+            }
+            
+            async emailExists(email) {
+                try {
+                    console.log('Checking email:', email, 'at URL:', `${this.apiBaseUrl}/auth/check-email`);
+                    
+                    const response = await fetch(`${this.apiBaseUrl}/auth/check-email`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({ email })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    const data = await response.json();
+                    console.log('Email check response:', data);
+                    
+                    return data.exists || false;
+                } catch (error) {
+                    console.error('Email check error:', error);
+                    throw new Error(`Email check failed: ${error.message}`);
+                }
+            }
+            
+            clearValidation(field, errorElement, iconElement) {
+                field.classList.remove('error', 'success');
+                if (errorElement) errorElement.classList.remove('show');
+                if (iconElement) iconElement.classList.remove('show', 'error', 'success');
+            }
+            
+            showError(field, errorElement, iconElement, message) {
+                field.classList.add('error');
+                if (errorElement) {
+                    errorElement.querySelector('.error-text').textContent = message;
+                    errorElement.classList.add('show');
+                }
+                if (iconElement) {
+                    iconElement.classList.add('show', 'error');
+                    iconElement.textContent = '✗';
+                }
+            }
+            
+            showSuccess(field, iconElement) {
+                field.classList.add('success');
+                if (iconElement) {
+                    iconElement.classList.add('show', 'success');
+                    iconElement.textContent = '✓';
+                }
+            }
+            
+            updatePasswordStrength() {
+                const password = document.getElementById('password').value;
+                const strengthBar = document.getElementById('strengthFill');
+                const strengthText = document.getElementById('strengthText');
+                
+                const strength = this.calculatePasswordStrength(password);
+                
+                // Remove all strength classes
+                strengthBar.className = 'strength-fill';
+                
+                if (password.length === 0) {
+                    strengthText.textContent = 'Password strength: Enter a password';
+                    return;
+                }
+                
+                switch (strength) {
+                    case 1:
+                        strengthBar.classList.add('strength-weak');
+                        strengthText.textContent = 'Password strength: Weak';
+                        break;
+                    case 2:
+                        strengthBar.classList.add('strength-fair');
+                        strengthText.textContent = 'Password strength: Fair';
+                        break;
+                    case 3:
+                        strengthBar.classList.add('strength-good');
+                        strengthText.textContent = 'Password strength: Good';
+                        break;
+                    case 4:
+                        strengthBar.classList.add('strength-strong');
+                        strengthText.textContent = 'Password strength: Strong';
+                        break;
+                }
+            }
+            
+            calculatePasswordStrength(password) {
+                let score = 0;
+                
+                if (password.length >= 8) score++;
+                if (/[a-z]/.test(password)) score++;
+                if (/[A-Z]/.test(password)) score++;
+                if (/[0-9]/.test(password)) score++;
+                if (/[^A-Za-z0-9]/.test(password)) score++;
+                
+                return Math.min(score, 4);
+            }
+            
+            addSkill() {
+                const skillInput = document.getElementById('skillInput');
+                const skill = skillInput.value.trim();
+                
+                if (skill && !this.userSkills.includes(skill)) {
+                    this.userSkills.push(skill);
+                    skillInput.value = '';
+                    this.updateSkillsDisplay();
+                }
+            }
+            
+            removeSkill(skill) {
+                this.userSkills = this.userSkills.filter(s => s !== skill);
+                this.updateSkillsDisplay();
+            }
+            
+            updateSkillsDisplay() {
+                const container = document.getElementById('skillsList');
+                
+                if (this.userSkills.length === 0) {
+                    container.innerHTML = '';
+                    return;
+                }
+                
+                container.innerHTML = this.userSkills.map(skill => `
+                    <span class="skill-tag">
+                        ${skill}
+                        <button type="button" class="skill-remove" onclick="registrationManager.removeSkill('${skill}')">×</button>
+                    </span>
+                `).join('');
+            }
+            
+            togglePassword() {
+                const passwordInput = document.getElementById('password');
+                const toggleBtn = document.getElementById('passwordToggle');
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    toggleBtn.textContent = '🙈';
+                } else {
+                    passwordInput.type = 'password';
+                    toggleBtn.textContent = '👁️';
+                }
+            }
+
+            async submitForm(e) {
+                e.preventDefault();
+
+                if (!this.validateCurrentStep()) {
+                    this.shakeForm();
+                    return;
+                }
+
+                const submitBtn = document.getElementById('submitBtn');
+                this.setLoadingState(submitBtn, true);
+
+                try {
+                    const email = document.getElementById('email').value.trim() // helper to fetch email from form
+                    const otpSent = await this.sendOtp(email);
+                    if (!otpSent) return;
+
+                    const otp = prompt("Enter the OTP sent to your email:");
+                    if (!otp) {
+                        return;
+                    }
+
+                    const otpValid = await this.verifyOtp(email, otp);
+                    if (!otpValid) return;
+
+                    await this.registerUser();
+
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    this.handleRegistrationError(error.message);
+                } finally {
+                    this.setLoadingState(submitBtn, false);
+                }
+            }
+
+            async sendOtp(email) {
+                const res = await fetch(`${this.apiBaseUrl}/auth/generate-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+
+            async verifyOtp(email, otp) {
+                const res = await fetch(`${this.apiBaseUrl}/auth/verify-email-verification`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, otp })
+                });
+
+                console.log(res.data)
+
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+
+            async registerUser() {
+                const userData = this.createUserData();
+                console.log("Submitting registration:", userData);
+
+                const res = await fetch(`${this.apiBaseUrl}/auth/register`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await res.json();
+                console.log("Registration response:", data);
+
+                if (res.ok && data.success) {
+                    this.handleRegistrationSuccess(data);
+                } else {
+                    throw new Error(data.message || "Registration failed");
+                }
+            }
+            
+            createUserData() {
+                return {
+                    id: 'USER' + Date.now() + Math.floor(Math.random() * 1000),
+                    name: document.getElementById('name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    password: document.getElementById('password').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    role: this.selectedRole,
+                    skills: this.selectedRole === 'worker' ? this.userSkills : [],
+                    experience: document.getElementById('experience').value,
+                    education: document.getElementById('education').value,
+                    company: this.selectedRole === 'employer' ? document.getElementById('company').value.trim() : '',
+                    industry: this.selectedRole === 'employer' ? document.getElementById('industry').value : '',
+                    companySize: this.selectedRole === 'employer' ? '' : '',
+                    registeredAt: new Date().toISOString(),
+                    verified: false,
+                    location: 'Kuala Lumpur, Malaysia'
+                };
+            }
+            
+            saveUser(userData) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                users.push(userData);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Also save to registeredUsers for profile management
+                const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '{}');
+                registeredUsers[userData.email] = userData;
+                localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+                
+                // Set current user
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+            }
+            
+            handleRegistrationSuccess(userData) {
+                // Show success animation
+                const container = document.querySelector('.register-container');
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 48px 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 24px;">🎉</div>
+                        <h2 style="color: #10b981; margin-bottom: 16px;">Account Created Successfully!</h2>
+                        <p style="color: #666; margin-bottom: 32px;">Welcome to JOB-MATCHING, ${userData.name}!</p>
+                        <div style="background: #f0fdf4; border: 1px solid #10b981; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                            <p style="color: #059669;">Redirecting you to your dashboard...</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Redirect after delay
+                setTimeout(() => {
+                    const redirectUrl = userData.role === 'worker' ? 'worker_profile.html' : 'employer_profile.html';
+                    window.location.href = redirectUrl;
+                }, 2000);
+            }
+            
+            handleRegistrationError(message) {
+                alert(`Registration failed: ${message}`);
+            }
+            
+            setLoadingState(button, loading) {
+                button.disabled = loading;
+                button.classList.toggle('loading', loading);
+            }
+            
+            // Simple password hashing (for demo purposes)
+            hashPassword(password) {
+                let hash = 0;
+                for (let i = 0; i < password.length; i++) {
+                    const char = password.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash;
+                }
+                return hash.toString();
+            }
+        }
+        
+        // Initialize registration manager
+        let registrationManager;
+        document.addEventListener('DOMContentLoaded', () => {
+            registrationManager = new RegistrationManager();
+        });
+    </script>
+</body>
+</html>

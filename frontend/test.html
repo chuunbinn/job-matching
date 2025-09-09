@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage Database Tester</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 900px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .description {
+            color: #7b8793;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .code-container {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .run-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .run-btn:hover {
+            background-color: #218838;
+        }
+        
+        .clear-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .clear-btn:hover {
+            background-color: #c82333;
+        }
+        
+        .example-btn {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .example-btn:hover {
+            background-color: #138496;
+        }
+        
+        .output-container {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .output-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        #output {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .storage-data {
+            text-align: left;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f8f9fa;
+        }
+        
+        .storage-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .key-value-pair {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .key-value-pair:last-child {
+            border-bottom: none;
+        }
+        
+        .key {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .value {
+            color: #6c757d;
+        }
+        
+        .empty-storage {
+            color: #6c757d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LocalStorage Database Tester</h1>
+        <p class="description">Enter your localStorage code in the text area below and click "Run Code" to test it.</p>
+        
+        <div class="code-container">
+            <label for="testCode">Your Test Code:</label>
+            <textarea id="testCode" placeholder="// Enter your localStorage code here
+// Example: 
+// localStorage.setItem('test', 'value');
+// console.log(localStorage.getItem('test'));"></textarea>
+        </div>
+        
+        <div class="buttons">
+            <button class="run-btn" onclick="runTest()">Run Code</button>
+            <button class="example-btn" onclick="loadExample()">Load Example</button>
+            <button class="clear-btn" onclick="clearOutput()">Clear Output</button>
+        </div>
+        
+        <div class="output-container">
+            <div class="output-title">Output:</div>
+            <div id="output"></div>
+        </div>
+        
+        <div class="storage-data">
+            <div class="storage-title">Current LocalStorage Contents:</div>
+            <div id="storageContents"></div>
+        </div>
+    </div>
+
+    <script>
+        function runTest() {
+            const code = document.getElementById('testCode').value;
+            const outputArea = document.getElementById('output');
+            
+            try {
+                // Capture console.log output
+                const originalLog = console.log;
+                let logOutput = '';
+                
+                console.log = function(message) {
+                    if (logOutput) logOutput += '\n';
+                    logOutput += message;
+                    originalLog.apply(console, arguments);
+                };
+                
+                // Execute the code
+                eval(code);
+                
+                // Restore console.log
+                console.log = originalLog;
+                
+                // Display success message
+                if (logOutput) {
+                    outputArea.textContent = logOutput;
+                } else {
+                    outputArea.textContent = 'Code executed successfully! (No output)';
+                }
+                
+                // Update storage contents
+                updateStorageContents();
+            } catch (error) {
+                outputArea.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        function loadExample() {
+            const exampleCode = `// Store data
+localStorage.setItem('username', 'john_doe');
+localStorage.setItem('email', 'john@example.com');
+
+// Retrieve data
+const username = localStorage.getItem('username');
+const email = localStorage.getItem('email');
+
+// Display results
+console.log('Username:', username);
+console.log('Email:', email);
+
+// Check if data was stored correctly
+if (username === 'john_doe' && email === 'john@example.com') {
+    console.log('Test passed! Database is working correctly.');
+} else {
+    console.log('Test failed! Database is not working properly.');
+}`;
+            
+            document.getElementById('testCode').value = exampleCode;
+        }
+        
+        function clearOutput() {
+            document.getElementById('output').textContent = '';
+        }
+        
+        function updateStorageContents() {
+            const storageContents = document.getElementById('storageContents');
+            storageContents.innerHTML = '';
+            
+            if (localStorage.length === 0) {
+                storageContents.innerHTML = '<div class="empty-storage">LocalStorage is empty</div>';
+                return;
+            }
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                const value = localStorage.getItem(key);
+                
+                const pairElement = document.createElement('div');
+                pairElement.className = 'key-value-pair';
+                pairElement.innerHTML = `
+                    <span class="key">${key}:</span>
+                    <span class="value">${value}</span>
+                `;
+                
+                storageContents.appendChild(pairElement);
+            }
+        }
+        
+        // Initialize the page
+        updateStorageContents();
+    </script>
+</body>
+</html>
